@@ -1,0 +1,109 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { ArrowRight, ArrowUpRight, Box, ChevronLeft, ChevronRight, ImageOff, RefreshCw, Search } from 'lucide-react'
+import { api } from './lib/api'
+import { useArabic } from './lib/language'
+import './public-catalogue.css'
+
+type Category = { id: number | string; code?: string; slug?: string; nameEn?: string; nameAr?: string }
+type ProductSummary = { id: number; slug: string; titleEn?: string; titleAr?: string; nameEn?: string; nameAr?: string; descriptionEn?: string; descriptionAr?: string; shortDescriptionEn?: string; shortDescriptionAr?: string; categoryId?: number; categoryCode?: string; categoryNameEn?: string; categoryNameAr?: string; availabilityStatus?: string; pricingMode?: string; fixedPrice?: number; estimatedMinPrice?: number; estimatedMaxPrice?: number; currency?: string; primaryImageUrl?: string; mainImageUrl?: string; imageUrl?: string; conceptualRender?: boolean }
+const PAGE_SIZE = 9
+const categoryCodes = ['HOME_AND_LIFESTYLE', 'GIFTS_AND_CORPORATE_PRODUCTS', 'EDUCATIONAL_AND_INTERACTIVE_TOOLS', 'FUNCTIONAL_AND_ENGINEERING_COMPONENTS']
+
+const textOf = (value: unknown, fallback = '') => typeof value === 'string' ? value : fallback
+function priceText(product: ProductSummary, ar: boolean) {
+  const currency = product.currency || 'USD'
+  const money = (amount: number) => new Intl.NumberFormat(ar ? 'ar-JO' : 'en-US', { style: 'currency', currency, maximumFractionDigits: 2 }).format(amount)
+  if (product.pricingMode === 'FIXED' && Number.isFinite(product.fixedPrice)) return money(product.fixedPrice!)
+  if (product.pricingMode === 'ESTIMATED' && Number.isFinite(product.estimatedMinPrice) && Number.isFinite(product.estimatedMaxPrice)) return `${money(product.estimatedMinPrice!)} – ${money(product.estimatedMaxPrice!)}`
+  return ar ? 'اطلب عرض سعر' : 'Request a quote'
+}
+
+export function PublicCatalogue() {
+  const ar = useArabic(), msg = (en: string, arabic: string) => ar ? arabic : en
+  const [params, setParams] = useSearchParams()
+  const keyword = params.get('keyword') || ''
+  const categoryParam = params.get('category') || ''
+  const availability = params.get('availability') || ''
+  const pricingMode = params.get('pricingMode') || ''
+  const page = Math.max(0, Number(params.get('page') || 0))
+  const [categories, setCategories] = useState<Category[]>([])
+  const [rows, setRows] = useState<ProductSummary[]>([])
+  const [totalPages, setTotalPages] = useState(0)
+  const [totalElements, setTotalElements] = useState(0)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [searchDraft, setSearchDraft] = useState(keyword)
+
+  useEffect(() => { setSearchDraft(keyword) }, [keyword])
+  useEffect(() => { let alive = true; if (!api.isConfigured()) { setCategories(categoryCodes.map((code, index) => ({ id: code, code, nameEn: ['Home & Lifestyle', 'Gifts & Corporate Products', 'Educational & Interactive Tools', 'Functional & Engineering Components'][index], nameAr: ['المنزل ونمط الحياة', 'الهدايا والمنتجات المؤسسية', 'الأدوات التعليمية والتفاعلية', 'القطع الوظيفية والهندسية'][index] }))); return () => { alive = false } }; api.categories().then(items => { if (alive) setCategories(items) }).catch(() => { if (alive) setCategories([]) }); return () => { alive = false } }, [])
+
+  const selectedCategory = useMemo(() => categories.find(category => String(category.id) === categoryParam || category.code === categoryParam || category.slug === categoryParam), [categories, categoryParam])
+  const load = useCallback(async () => {
+    setLoading(true); setError('')
+    if (!api.isConfigured()) { setRows([]); setTotalPages(0); setTotalElements(0); setLoading(false); return }
+    try {
+      const result = await api.products({ categoryId: selectedCategory?.id, availability: availability || undefined, pricingMode: pricingMode || undefined, keyword: keyword || undefined, page, size: PAGE_SIZE, sort: 'createdAt,desc' })
+      const content = Array.isArray(result) ? result : result?.content || []
+      setRows(content); setTotalPages(Array.isArray(result) ? (content.length ? 1 : 0) : Number(result?.totalPages || 0)); setTotalElements(Array.isArray(result) ? content.length : Number(result?.totalElements ?? content.length))
+    } catch (cause) { setRows([]); setTotalPages(0); setTotalElements(0); setError(cause instanceof Error ? cause.message : msg('Catalogue could not be loaded.', 'تعذر تحميل الكتالوج.')) }
+    finally { setLoading(false) }
+  }, [availability, keyword, ar, page, pricingMode, selectedCategory?.id])
+  useEffect(() => { void load() }, [load])
+
+  function update(next: Record<string, string>) { const query = new URLSearchParams(params); for (const [key, value] of Object.entries(next)) { if (value) query.set(key, value); else query.delete(key) }; setParams(query) }
+  function runSearch(event: React.FormEvent) { event.preventDefault(); update({ keyword: searchDraft.trim(), page: '' }) }
+  const localizedCategoryName = (category: Category) => ar ? category.nameAr || category.nameEn || '' : category.nameEn || category.nameAr || ''
+  const shownCategories = categories.filter(category => !category.code || categoryCodes.includes(category.code)).slice(0, 4)
+
+  return <main className="wrap page catalogue-page">
+    <div className="eyebrow">{msg('EDUCORE PRODUCT CATALOGUE', 'كتالوج منتجات EDUCORE')}</div>
+    <div className="catalogue-heading"><h1>{ar ? <>منتجات<br/><em>لها غاية.</em></> : <>Objects with<br/><em>a purpose.</em></>}</h1><p>{msg('Products designed by EduCore for everyday use, learning, and functional needs.', 'منتجات من تصميم EduCore للاستخدام اليومي والتعلم والاحتياجات العملية.')}</p></div>
+    <form className="catalogue-search" onSubmit={runSearch}><Search size={18}/><input aria-label={msg('Search products', 'ابحث عن المنتجات')} value={searchDraft} onChange={event => setSearchDraft(event.target.value)} placeholder={msg('Search products in Arabic or English', 'ابحث عن المنتجات بالعربية أو الإنجليزية')}/><button className="button button-dark">{msg('Search', 'بحث')}</button></form>
+    <div className="catalogue-controls"><div className="category-pills"><button className={!categoryParam ? 'selected' : ''} onClick={() => update({ category: '', page: '' })}>{msg('All products', 'جميع المنتجات')}</button>{shownCategories.map(category => <button key={category.id} className={String(category.id) === categoryParam || category.code === categoryParam || category.slug === categoryParam ? 'selected' : ''} onClick={() => update({ category: String(category.id), page: '' })}>{localizedCategoryName(category)}</button>)}</div><div className="filter-row"><label>{msg('Availability', 'التوفر')}<select value={availability} onChange={event => update({ availability: event.target.value, page: '' })}><option value="">{msg('All statuses', 'كل الحالات')}</option><option value="AVAILABLE_TO_ORDER">{msg('Available to order', 'متاح للطلب')}</option><option value="CUSTOMIZABLE">{msg('Customizable', 'قابل للتخصيص')}</option><option value="MADE_TO_ORDER">{msg('Made to order', 'يصنع عند الطلب')}</option></select></label><label>{msg('Pricing', 'التسعير')}<select value={pricingMode} onChange={event => update({ pricingMode: event.target.value, page: '' })}><option value="">{msg('All pricing types', 'كل أنواع التسعير')}</option><option value="FIXED">{msg('Fixed price', 'سعر ثابت')}</option><option value="ESTIMATED">{msg('Estimated price', 'سعر تقديري')}</option><option value="REQUEST_A_QUOTE">{msg('Request a quote', 'طلب عرض سعر')}</option></select></label><button className="catalogue-clear" onClick={() => { setSearchDraft(''); setParams({}) }}>{msg('Clear filters', 'مسح الفلاتر')}</button></div></div>
+    <div className="catalogue-result-line" aria-live="polite">{loading ? msg('Loading products…', 'جارٍ تحميل المنتجات…') : error ? msg('Catalogue unavailable', 'الكتالوج غير متاح') : !api.isConfigured() ? msg('Preview · connect the API to load published products', 'معاينة · اربط الـ API لتحميل المنتجات المنشورة') : msg(`${totalElements} products`, `${totalElements} منتج`)}</div>
+    {error && <div className="catalogue-error" role="alert"><span>{msg('The product service did not respond. Check the API connection and try again.', 'لم تستجب خدمة المنتجات. تحقق من اتصال الـ API وحاول مجددًا.')}<small>{error}</small></span><button className="button button-outline" onClick={() => void load()}><RefreshCw size={15}/>{msg('Retry', 'إعادة المحاولة')}</button></div>}
+    {loading ? <div className="product-grid">{Array.from({ length: 6 }, (_, index) => <div className="catalogue-skeleton" key={index}><i/><b/><span/></div>)}</div> : rows.length ? <><div className="product-grid">{rows.map(product => {
+      const title = ar ? textOf(product.titleAr || product.nameAr, textOf(product.titleEn || product.nameEn, msg('Untitled product', 'منتج دون اسم'))) : textOf(product.titleEn || product.nameEn, textOf(product.titleAr || product.nameAr, msg('Untitled product', 'منتج دون اسم')))
+      const description = ar ? textOf(product.shortDescriptionAr || product.descriptionAr) : textOf(product.shortDescriptionEn || product.descriptionEn)
+      const categoryName = ar ? product.categoryNameAr || product.categoryNameEn : product.categoryNameEn || product.categoryNameAr
+      const imageUrl = product.primaryImageUrl || product.mainImageUrl || product.imageUrl
+      return <article className="product-card live-product-card" key={product.id}><Link to={`/products/${encodeURIComponent(product.slug)}`} className="live-product-image">{imageUrl ? <img src={imageUrl} alt={title}/> : <div className="no-product-image"><ImageOff size={23}/><span>{msg('No image supplied', 'لا توجد صورة مرفقة')}</span></div>}{product.conceptualRender && <span className="conceptual-badge">{msg('Conceptual image', 'صورة تصورية')}</span>}</Link><div className="product-meta"><span>{categoryName || msg('EduCore product', 'منتج EduCore')}</span><span className="status-pill">{msg(product.availabilityStatus?.replaceAll('_', ' ') || 'Status not provided', product.availabilityStatus?.replaceAll('_', ' ') || 'الحالة غير محددة')}</span></div><h3><Link to={`/products/${encodeURIComponent(product.slug)}`}>{title}</Link></h3><p>{description}</p><div className="live-product-foot"><b>{priceText(product, ar)}</b><Link to={`/products/${encodeURIComponent(product.slug)}`} aria-label={`${msg('View details for', 'عرض تفاصيل')} ${title}`}><ArrowUpRight size={17}/></Link></div></article>
+    })}</div><nav className="catalogue-pagination" aria-label={msg('Catalogue pages', 'صفحات الكتالوج')}><button disabled={page <= 0} onClick={() => update({ page: String(page - 1) })}><ChevronLeft size={16}/>{msg('Previous', 'السابق')}</button><span>{msg(`Page ${page + 1} of ${Math.max(totalPages, 1)}`, `الصفحة ${page + 1} من ${Math.max(totalPages, 1)}`)}</span><button disabled={page + 1 >= totalPages} onClick={() => update({ page: String(page + 1) })}>{msg('Next', 'التالي')}<ChevronRight size={16}/></button></nav></> : <div className="catalogue-empty"><Box/><h3>{error ? msg('Products could not be shown.', 'تعذر عرض المنتجات.') : keyword ? msg('No products match that search.', 'لا توجد منتجات تطابق البحث.') : msg('No verified products are published yet.', 'لا توجد منتجات موثقة منشورة حتى الآن.')}</h3><p>{error ? msg('Retry after the product API is available.', 'أعد المحاولة بعد توفر واجهة المنتجات.') : msg('Approved catalogue records will appear here when published.', 'ستظهر هنا سجلات الكتالوج المعتمدة بعد نشرها.')}</p></div>}
+    <section className="custom-catalogue-banner"><div><div className="eyebrow">{msg('A DIFFERENT KIND OF PROJECT?', 'هل لديك مشروع مختلف؟')}</div><h2>{msg('Bring us the idea.', 'شاركنا فكرتك.')}</h2><p>{msg('Custom design and manufacturing projects have their own path outside the product catalogue.', 'للتصميم والتصنيع المخصص مسار مستقل عن فئات الكتالوج.')}</p></div><Link className="button button-blue" to="/services">{msg('Explore custom services', 'استكشف الخدمات المخصصة')}<ArrowRight size={16}/></Link></section>
+  </main>
+}
+
+export function PublicProductDetail({ slug }: { slug: string }) {
+  const ar = useArabic(), msg = (en: string, arabic: string) => ar ? arabic : en
+  const [product, setProduct] = useState<any>(null), [loading, setLoading] = useState(true), [error, setError] = useState(''), [imageIndex, setImageIndex] = useState(0), [quantity, setQuantity] = useState(1), [options, setOptions] = useState<Record<string, string>>({}), [optionError, setOptionError] = useState('')
+  useEffect(() => { let alive = true; setLoading(true); setError(''); setProduct(null); setImageIndex(0); if (!api.isConfigured()) { setLoading(false); return () => { alive = false } }; api.product(slug).then(value => { if (alive) setProduct(value) }).catch(cause => { if (alive) setError(cause instanceof Error ? cause.message : ar ? 'تعذر تحميل المنتج.' : 'Product could not be loaded.') }).finally(() => { if (alive) setLoading(false) }); return () => { alive = false } }, [slug, ar])
+  if (loading) return <main className="wrap page"><div className="detail-loading"><i/><div><i/><i/><i/></div></div></main>
+  if (error || !product) return <main className="wrap page product-unavailable"><div className="catalogue-empty"><Box/><div className="eyebrow">{msg('PRODUCT DETAILS', 'تفاصيل المنتج')}</div><h1>{msg('This product is unavailable.', 'هذا المنتج غير متاح.')}</h1><p>{!api.isConfigured() ? msg('Approved product details will appear here after the API is connected.', 'ستظهر تفاصيل المنتج المعتمدة هنا بعد ربط الـ API.') : error ? msg('The product API could not return this record. Try again or return to the catalogue.', 'تعذر على واجهة المنتجات إرجاع هذا السجل. أعد المحاولة أو عد إلى الكتالوج.') : msg('This product may be unpublished or the link may be incorrect.', 'قد يكون المنتج غير منشور أو أن الرابط غير صحيح.')}</p>{error && <button className="button button-outline" onClick={() => location.reload()}><RefreshCw size={15}/>{msg('Retry', 'إعادة المحاولة')}</button>}<Link className="button button-blue" to="/products">{msg('Back to catalogue', 'العودة إلى الكتالوج')}<ArrowRight size={15}/></Link></div></main>
+  const title = ar ? textOf(product.titleAr || product.nameAr, textOf(product.titleEn || product.nameEn)) : textOf(product.titleEn || product.nameEn, textOf(product.titleAr || product.nameAr))
+  const images = (product.images || []).slice().sort((a: any, b: any) => Number(a.displayOrder || 0) - Number(b.displayOrder || 0))
+  const chosen = images[imageIndex] || images.find((image: any) => image.primaryImage) || images[0]
+  const category = ar ? product.categoryNameAr || product.categoryNameEn : product.categoryNameEn || product.categoryNameAr
+  const optionsList: any[] = product.options || []
+  const availability = product.availabilityStatus || ''
+  const hasOptions = optionsList.length > 0
+  const requiredOptionsReady = optionsList.every((option: any) => !option.required || String(options[String(option.id)] || '').trim())
+  const selectedPricing = optionsList.reduce((result: { delta: number; multiplier: number }, option: any) => {
+    if (!options[String(option.id)]) return result
+    const delta = Number(option.priceDelta || 0), multiplier = Number(option.priceMultiplier || 1)
+    return Number.isFinite(delta) && Number.isFinite(multiplier) ? { delta: result.delta + delta, multiplier: result.multiplier * multiplier } : result
+  }, { delta: 0, multiplier: 1 })
+  const actionType = product.pricingMode === 'REQUEST_A_QUOTE' ? 'CATALOGUE_ORDER' : 'CATALOGUE_ORDER'
+  const params = new URLSearchParams({ type: actionType, productId: String(product.id), productName: title, quantity: String(quantity), selectedOptions: JSON.stringify(options) })
+  const estimated = product.pricingMode === 'ESTIMATED'
+  const fixed = product.pricingMode === 'FIXED' && Number.isFinite(product.fixedPrice)
+  const money = (value: number) => new Intl.NumberFormat(ar ? 'ar-JO' : 'en-US', { style: 'currency', currency: product.currency || 'USD', maximumFractionDigits: 2 }).format(value)
+  return <main className="wrap page product-detail-page"><div className="product-breadcrumb"><Link to="/">{msg('Home', 'الرئيسية')}</Link><span>/</span><Link to="/products">{msg('Products', 'المنتجات')}</Link>{category && <><span>/</span><span>{category}</span></>}</div><div className="product-detail-layout"><section className="product-gallery"><div className="product-gallery-main">{chosen ? <><img src={chosen.imageUrl} alt={ar ? chosen.altTextAr || title : chosen.altTextEn || title}/>{chosen.conceptualRender && <span className="conceptual-badge">{msg('Conceptual / illustrative image', 'صورة تصورية / توضيحية')}</span>}</> : <div className="no-product-image"><ImageOff size={26}/><span>{msg('No product image', 'لا توجد صورة للمنتج')}</span></div>}</div>{images.length > 1 && <div className="product-thumbnails">{images.map((image: any, index: number) => <button className={index === imageIndex ? 'active' : ''} key={image.id || index} aria-label={msg(`Show image ${index + 1}`, `عرض الصورة ${index + 1}`)} onClick={() => setImageIndex(index)}><img src={image.imageUrl} alt=""/>{image.conceptualRender && <i>!</i>}</button>)}</div>}</section><section className="product-detail-copy"><div className="eyebrow">{category || msg('EDUCORE PRODUCT', 'منتج من EDUCORE')}</div><h1>{title}</h1><div className="product-detail-badges"><span className="status-pill">{availability.replaceAll('_', ' ') || msg('Status not provided', 'الحالة غير محددة')}</span>{product.pricingMode && <span className="pricing-pill">{product.pricingMode.replaceAll('_', ' ')}</span>}</div><p className="product-description">{ar ? product.descriptionAr || product.descriptionEn : product.descriptionEn || product.descriptionAr}</p>
+      {product.specificationsEn || product.specificationsAr ? <section className="product-specifications"><h2>{msg('Specifications', 'المواصفات')}</h2><p>{ar ? product.specificationsAr || product.specificationsEn : product.specificationsEn || product.specificationsAr}</p></section> : null}
+      {product.estimatedLeadTimeDays && <p className="lead-time-note">{msg(`Estimated lead time: ${product.estimatedLeadTimeDays} days. This is not a guaranteed delivery date.`, `مدة التصنيع التقديرية: ${product.estimatedLeadTimeDays} يومًا. هذه ليست مدة تسليم مضمونة.`)}</p>}
+      {hasOptions && <section className="dynamic-options"><h2>{msg('Choose product options', 'اختر خيارات المنتج')}</h2>{optionsList.map((option: any) => { let allowed: string[] = []; try { const decoded = typeof option.allowedValuesJson === 'string' ? JSON.parse(option.allowedValuesJson) : option.allowedValues; if (Array.isArray(decoded)) allowed = decoded.map(String) } catch { allowed = [] }; const name = ar ? option.nameAr || option.nameEn : option.nameEn || option.nameAr; const current = options[String(option.id)] || ''; return <label key={option.id}>{name}{['SELECT', 'COLOR'].includes(option.type) && allowed.length ? <select required={option.required} value={current} onChange={event => setOptions(prev => ({ ...prev, [String(option.id)]: event.target.value }))}><option value="">{msg('Choose an option', 'اختر خيارًا')}</option>{allowed.map(value => <option key={value} value={value}>{value}</option>)}</select> : option.type === 'NUMBER' ? <input required={option.required} type="number" min={allowed[0] || 1} max={allowed[1]} value={current} onChange={event => setOptions(prev => ({ ...prev, [String(option.id)]: event.target.value }))}/> : <input required={option.required} type={option.type === 'DIMENSION' ? 'text' : 'text'} maxLength={option.type === 'TEXT' ? 180 : 80} value={current} onChange={event => setOptions(prev => ({ ...prev, [String(option.id)]: event.target.value }))}/>}</label> })}</section>}
+      {fixed && <div className="product-price-panel"><label>{msg('Quantity', 'الكمية')}<input type="number" min="1" step="1" value={quantity} onChange={event => setQuantity(Math.max(1, Number(event.target.value) || 1))}/></label><div><span>{msg('Unit price', 'سعر الوحدة')}</span><b>{money(Math.max(0, product.fixedPrice * selectedPricing.multiplier + selectedPricing.delta))}</b></div><div><span>{msg('Line total', 'الإجمالي')}</span><b>{money(Math.max(0, product.fixedPrice * selectedPricing.multiplier + selectedPricing.delta) * quantity)}</b></div></div>}
+      {estimated && <div className="estimated-price-box"><b>{money(Math.max(0, Number(product.estimatedMinPrice) * selectedPricing.multiplier + selectedPricing.delta))} – {money(Math.max(0, Number(product.estimatedMaxPrice) * selectedPricing.multiplier + selectedPricing.delta))}</b><span>{msg('Estimated price only — final quote confirmed after technical review.', 'سعر تقديري فقط — يتم تأكيد السعر النهائي بعد المراجعة الفنية.')}</span></div>}
+      {optionError && <p className="inline-error" role="alert">{optionError}</p>}<div className="product-detail-actions"><Link className="button button-blue" to={`/order?${params.toString()}`} onClick={event => { if (!requiredOptionsReady) { event.preventDefault(); setOptionError(msg('Choose all required product options first.', 'اختر جميع خيارات المنتج المطلوبة أولًا.')) } else setOptionError('') }}>{product.pricingMode === 'REQUEST_A_QUOTE' ? msg('Request a quote', 'اطلب عرض سعر') : availability === 'CUSTOMIZABLE' || hasOptions ? msg('Customize this product', 'خصص هذا المنتج') : msg('Order this product', 'اطلب هذا المنتج')}<ArrowRight size={16}/></Link><Link className="button button-outline" to="/products">{msg('Back to catalogue', 'العودة إلى الكتالوج')}</Link></div><p className="fineprint">{msg('Prices and lead times are shown only when supplied in the approved product record. Availability is not a stock count.', 'تظهر الأسعار والمدد فقط عند ورودها في سجل المنتج المعتمد. وحالة التوفر لا تعني وجود مخزون محدد.')}</p>
+    </section></div></main>
+}

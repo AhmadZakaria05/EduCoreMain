@@ -1,0 +1,2395 @@
+EduCore – Complete Frontend Scope & Requirements
+Official Project Brief V2.1
+ Frontend – Full Scope
+
+
+نوع الوثيقة: وثيقة المتطلبات الوظيفية والتصميمية الكاملة للـFrontend.
+
+المرجع الأساسي: EduCore – Website Development Challenge – Official Project Brief & Technical Requirements (V2.1).
+
+الهدف: تحديد كل ما يجب تصميمه وبرمجته في واجهة المستخدم، من صفحات الموقع العام إلى لوحة الإدارة، بما يشمل الشاشات الفرعية، المكونات، النماذج، الأزرار، التفاعلات، حالات النظام، والربط مع الـBackend.
+
+هذه الوثيقة ليست مجرد Sitemap. هي نطاق عمل تفصيلي يمكن تحويله إلى مهام تطوير مباشرة.
+1. حدود مسؤولية الـFrontend
+الـFrontend مسؤول عن بناء واجهة كاملة للمستخدمين والعملاء وموظفي EduCore، ويتضمن:
+1. Public Website.
+2. Product Catalogue.
+3. Product Details.
+4. Design & Manufacturing Services.
+5. Social Impact & Educational Solutions.
+6. Projects & Case Studies.
+7. Order & Custom Request Hub.
+8. Order Tracking.
+9. Contact & Support.
+10. Authentication Screens.
+11. Admin Dashboard.
+12. Admin Management Screens.
+13. Bilingual User Experience.
+14. Responsive Layout.
+15. Form Validation and User Feedback.
+16. API Integration and State Management.
+17. SEO and Accessibility.
+قاعدة أساسية: كل زر وكل نموذج وكل عملية ظاهرة في الواجهة يجب أن تكون لها وظيفة حقيقية. لا يكفي تصميم واجهات شكلية لا تنفذ العمليات المطلوبة.
+2. الهيكل العام للموقع Global Layout
+2.1 Public Header – القائمة الرئيسية
+يجب بناء Header موحد لجميع صفحات الموقع العام.
+
+المكونات:
+- EduCore Logo.
+- Home.
+- About.
+- Products.
+- Design & Manufacturing Services.
+- Social Impact.
+- Projects.
+- Contact.
+- Language Switcher (AR / EN).
+- Primary CTA: Request a Custom Project.
+- Secondary CTA: Explore Products.
+التفاعلات:
+- الانتقال إلى الصفحة المطلوبة.
+- إظهار القائمة المنسدلة للتصنيفات الأربعة.
+- تغيير اللغة مع المحافظة على الصفحة الحالية.
+- تحويل اتجاه الواجهة بالكامل حسب اللغة.
+- تمييز الصفحة الحالية في القائمة.
+- فتح قائمة Mobile Navigation على الشاشات الصغيرة.
+- إغلاق القائمة بعد اختيار رابط أو الضغط خارجها.
+- منع تداخل القائمة مع محتوى الصفحة.
+2.2 Public Footer
+يتضمن:
+- Logo واسم EduCore.
+- نبذة مختصرة عن الشركة.
+- روابط الصفحات الرئيسية.
+- روابط التصنيفات الأربعة.
+- رابط Design & Manufacturing Services.
+- رابط Social Impact.
+- رابط Projects.
+- Contact Information.
+- الموقع الجغرافي: Amman, Jordan.
+- روابط Privacy Policy وTerms & Conditions.
+- رابط FAQ.
+- Language Switcher.
+- Copyright Information.
+جميع النصوص والمعلومات القابلة للتعديل يجب أن تكون مرتبطة بالـCMS.
+2.3 عناصر مشتركة لجميع الصفحات
+- Breadcrumb Navigation للصفحات الداخلية.
+- Page Loading Indicator.
+- Skeleton Loading.
+- Error State.
+- Empty State.
+- Success Notifications.
+- Error Notifications.
+- Confirmation Dialogs عند العمليات الحساسة.
+- Reusable Buttons.
+- Form Input Components.
+- Select Dropdowns.
+- File Upload Components.
+- Status Badges.
+- Pagination.
+- Search Fields.
+- Responsive Tables.
+- Accessible Modal Dialogs.
+3. Home Page – الصفحة الرئيسية
+Route: /
+
+الصفحة الرئيسية يجب أن توضح خلال أول 10 ثوانٍ:
+- من هي EduCore؟
+- ما المنتجات التي تقدمها؟
+- كيف يمكن طلب تصميم وتصنيع مخصص؟
+- كيف تساهم الشركة في التعليم والأثر الاجتماعي؟
+وفق القسم 10.1 من الملف، يجب أن تتضمن الصفحة الأقسام التالية.
+3.1 Hero Section
+المكونات:
+- عنوان رئيسي:
+  Turning Ideas into Tangible Reality
+- عنوان فرعي يوضح التصميم الرقمي والتصنيع ثلاثي الأبعاد والأثر الاجتماعي.
+- صورة أو Visual مناسب لهوية الشركة.
+- CTA: Explore Products.
+- CTA: Request Custom Design & Manufacturing.
+التفاعلات:
+- الانتقال إلى كتالوج المنتجات.
+- الانتقال إلى صفحة الخدمات.
+- دعم العربية والإنجليزية.
+- ضبط اتجاه النص والعناصر حسب اللغة.
+3.2 Dual-Track Positioning Section
+قسم يوضح أن EduCore تعمل وفق مسارين متكاملين:
+
+Commercial Business Track
+- تصميم المنتجات.
+- المنتجات الجاهزة والقابلة للتخصيص.
+- خدمات التصميم والتصنيع.
+- العملاء الأفراد والشركات والمؤسسات.
+Social Impact Track
+- الحلول التعليمية.
+- تطوير أدوات تعليمية تفاعلية.
+- دعم المؤسسات التعليمية الأقل قدرة.
+- التعاون مع الشركاء والجهات الداعمة.
+يجب عدم تقديم EduCore على أنها مؤسسة خيرية فقط أو مجرد شركة طباعة ثلاثية الأبعاد.
+3.3 Four Product Categories Showcase
+عرض أربع بطاقات مستقلة:
+
+
+01 – Home & Lifestyle
+
+منتجات المنزل ونمط الحياة.
+- Decorative items.
+- Desk organizers.
+- Functional home accessories.
+CTA: Explore Category.
+
+
+
+
+02 – Gifts & Corporate Products
+
+الهدايا والمنتجات المؤسسية.
+- Personalized gifts.
+- Graduation gifts.
+- Corporate promotional products.
+
+
+
+
+03 – Educational & Interactive Tools
+
+الأدوات التعليمية والتفاعلية.
+- Interactive learning models.
+- Assembly puzzles.
+- Facilitation kits.
+
+
+
+
+04 – Functional & Engineering Components
+
+القطع الوظيفية والهندسية.
+- Mounts and brackets.
+- Modular enclosures.
+- Functional hardware pieces.
+
+
+
+كل بطاقة:
+- صورة.
+- اسم التصنيف بالعربي والإنجليزي.
+- وصف.
+- زر View Products.
+- رابط يفتح صفحة المنتجات مع تطبيق فلتر التصنيف مباشرة.
+3.4 Design & Manufacturing Services Showcase
+قسم مستقل تماماً عن التصنيفات الأربعة.
+
+المحتوى:
+- نبذة عن الخدمات.
+- التصميم ثلاثي الأبعاد.
+- تطوير المنتجات.
+- النماذج الأولية.
+- التصنيع حسب الطلب.
+- Reverse Engineering ضمن الحدود القانونية والتقنية.
+- الاختبار والتحسين.
+الأزرار:
+- Explore Our Services.
+- Request Custom Manufacturing.
+3.5 Methodology Snapshot
+عرض مختصر لمراحل العمل الست:
+1. Need Identification.
+2. Design & Technical Assessment.
+3. Prototyping.
+4. Testing & Refinement.
+5. Manufacturing & Delivery.
+6. Follow-up & Support.
+كل مرحلة تحتوي على:
+- رقم المرحلة.
+- اسم المرحلة.
+- وصف مختصر.
+- أيقونة أو عنصر بصري.
+3.6 Social Impact Highlight
+المكونات:
+- تعريف بالمهمة التعليمية.
+- الفئات المستفيدة.
+- نموذج الوصول التعليمي بثلاثة مستويات.
+- رابط Social Impact.
+- CTA: Submit Educational Need.
+3.7 Al-Balqa Geography Pilot Highlight
+قسم خاص بدراسة الحالة التعليمية:
+- Al-Balqa Grade 6 Geography Pilot.
+- نبذة عن المشروع.
+- المشكلة التعليمية.
+- الحل المطور.
+- حالة المشروع.
+- المعلومات والأدلة المتاحة.
+- رابط View Case Study.
+يجب أن تكون الحالة والنتائج متوافقة مع الأدلة الموثقة، دون اختراع أرقام أو نتائج تعليمية.
+3.8 Final Conversion Section
+قسم ختامي يحتوي على مسارين واضحين:
+- Browse Products.
+- Request Custom Project.
+4. About EduCore – من نحن
+Route: /about
+4.1 Page Hero
+- عنوان الصفحة.
+- نبذة عن EduCore.
+- صورة أو عنصر بصري مناسب.
+- وصف مختصر لنشاط الشركة.
+4.2 Company Overview
+عرض:
+- اسم الشركة.
+- موقعها: Amman, Jordan.
+- مجال العمل.
+- التصميم الرقمي.
+- تطوير المنتجات.
+- التصنيع الرقمي والطباعة ثلاثية الأبعاد.
+- نموذج Social Enterprise.
+4.3 Origin Story – قصة التأسيس والتطور
+عرض المراحل الثلاث:
+
+Phase 1 – Interactive Education Initiative
+
+بداية EduCore كمبادرة تعليمية تفاعلية تهدف إلى تحويل المفاهيم المجردة إلى أدوات ملموسة.
+
+Phase 2 – Digital Design & 3D Manufacturing
+
+التوسع إلى التصميم الرقمي والنمذجة والتصنيع ثلاثي الأبعاد.
+
+Phase 3 – Integrated Social Enterprise Model
+
+التحول إلى نموذج يجمع بين الأعمال التجارية والأثر الاجتماعي التعليمي.
+
+التصميم:
+- Timeline.
+- رقم المرحلة.
+- عنوان.
+- وصف.
+- صورة أو Icon.
+4.4 Vision & Mission
+بطاقتان منفصلتان:
+- Vision.
+- Mission.
+النصوص يجب أن تكون قابلة للتعديل من لوحة الإدارة، ولا يتم اختراع صياغة نهائية غير معتمدة.
+4.5 Core Values
+عرض القيم الأربع:
+1. Innovation & Quality.
+2. Equity in Access.
+3. Sustainability & Integrity.
+4. Collaboration.
+كل قيمة تحتوي على:
+- Icon.
+- Title.
+- Description.
+- Operational Meaning.
+4.6 Challenges We Address
+قسم يوضح أربع تحديات:
+- Prototyping & Low-Volume Customization.
+- Identity & Functional Fit.
+- Concretizing Abstract Concepts.
+- Resource & Access Disparities.
+يجب التفريق بصرياً بين تحديات السوق وتحديات التعليم.
+4.7 Why EduCore?
+شرح أسباب اختيار الشركة:
+- التصميم حسب الاحتياج.
+- قابلية التخصيص.
+- تطوير حلول ملموسة.
+- الجمع بين التصميم والتصنيع.
+- مراعاة الجودة وقابلية التصنيع.
+- الجمع بين الاستدامة والأثر التعليمي.
+4.8 Partnership Pathways
+عرض طرق التعاون:
+- Commercial Clients.
+- Educational Institutions.
+- Donors & NGOs.
+- Strategic Partners.
+كل مسار يتضمن وصفاً وزر انتقال مناسباً.
+5. Product Catalogue – كتالوج المنتجات
+Route: /products
+
+هذا القسم مخصص حصراً للمنتجات التي صممتها EduCore.
+5.1 Catalogue Header
+- Page Title.
+- Description.
+- Breadcrumb.
+- Search Bar.
+- Category Navigation.
+- Results Count.
+5.2 Category Navigation
+التصنيفات الأربعة فقط:
+- Home & Lifestyle.
+- Gifts & Corporate Products.
+- Educational & Interactive Tools.
+- Functional & Engineering Components.
+التفاعلات:
+- اختيار تصنيف.
+- إزالة التصنيف.
+- عرض جميع المنتجات.
+- تحديث النتائج دون الحاجة إلى إعادة تحميل الصفحة بالكامل.
+5.3 Search
+البحث يجب أن يدعم:
+- العربية.
+- الإنجليزية.
+- اسم المنتج.
+- وصف المنتج.
+- الكلمات المفتاحية.
+الحالات:
+- نتائج البحث.
+- لا توجد نتائج.
+- جاري البحث.
+- فشل البحث.
+5.4 Filters
+الفلاتر المطلوبة:
+
+Availability Status
+- Available to Order.
+- Customizable.
+- Made to Order.
+Pricing Type
+- Fixed Price.
+- Estimated Price.
+- Request a Quote.
+متطلبات:
+- تطبيق أكثر من فلتر.
+- إزالة فلتر معين.
+- Clear All Filters.
+- تحديث عدد النتائج.
+- المحافظة على الفلاتر أثناء التنقل داخل الكتالوج.
+5.5 Product Grid
+كل Product Card يجب أن يحتوي على:
+- Product Image.
+- Product Name.
+- Category.
+- Short Description.
+- Availability Badge.
+- Pricing Mode Badge.
+- Price أو Estimated Range أو Request a Quote.
+- View Details.
+- Order / Customize CTA حسب نوع المنتج.
+إذا كانت الصورة مفهوماً أو تصميماً غير منفذ فعلياً، يجب إظهار تنبيه Conceptual Render / Illustrative Image بشكل واضح.
+5.6 Custom Services Redirect Banner
+بانر مستقل يوضح أن الأفكار والتصاميم الخاصة التي لا تمثل منتجات EduCore الموجودة في الكتالوج يتم التعامل معها من خلال صفحة Design & Manufacturing Services.
+
+الزر:
+
+- Request Custom Design.
+5.7 Pagination
+- Previous.
+- Next.
+- Page Numbers.
+- Items Per Page إذا كان مدعوماً.
+- Loading State.
+- المحافظة على Search وFilters عند الانتقال بين الصفحات.
+6. Product Details – تفاصيل المنتج
+Route: /products/:slug
+
+كل منتج له صفحة تفاصيل مستقلة.
+6.1 Product Header
+- Breadcrumb.
+- Product Title.
+- Category Badge.
+- Availability Status.
+- Short Description.
+6.2 Product Image Gallery
+- Main Image.
+- Thumbnail Images.
+- اختيار الصورة الأساسية.
+- التنقل بين الصور.
+- تكبير الصورة عند الحاجة.
+- عرض تنبيه واضح لكل صورة عليها علامة Conceptual / AI-generated.
+6.3 Product Description
+- Description AR.
+- Description EN.
+- Product Features.
+- Technical Specifications.
+- Intended Use.
+- Product Category.
+6.4 Availability Information
+يجب التعامل مع الحالات الثلاث:
+الحالة	السلوك
+Available to Order	يسمح بطلب المنتج
+Customizable	يسمح بتحديد الخيارات المعتمدة
+Made to Order	يعرض أن التصنيع مرتبط بمراجعة الطلب
+لا يجوز إظهار مخزون أو موعد تسليم غير موثق.
+6.5 Dynamic Product Options
+يجب أن تدعم الواجهة خيارات المنتج التي يحددها Admin:
+- Color Selection.
+- Dimensions.
+- Custom Engraving / Text.
+- Material.
+- Quantity.
+طريقة العرض تختلف حسب نوع الخيار:
+- Color Swatches.
+- Dropdown.
+- Radio Buttons.
+- Numeric Inputs.
+- Text Inputs.
+التفاعلات:
+- تغيير الخيارات.
+- التحقق من القيم.
+- تحديث السعر التقديري عند الحاجة.
+- تحديث ملخص الطلب.
+- منع إرسال قيم غير صالحة.
+6.6 Pricing Display
+يجب دعم ثلاثة أنواع:
+
+Fixed Price
+- عرض السعر المحدد.
+- العملة.
+- Unit Price.
+- Quantity.
+- Line Total.
+Estimated Price
+- عرض السعر أو النطاق التقديري.
+- تحديث التقدير حسب الخيارات وقواعد التسعير.
+- إظهار التحذير:
+Estimated price only — final quote confirmed after technical review.
+
+Request a Quote
+- إخفاء السعر غير المتوفر.
+- إظهار Request a Quote.
+- الانتقال إلى مسار طلب عرض السعر.
+6.7 Lead Time
+إذا وفر Admin مدة تقديرية:
+- عرض Estimated Lead Time.
+- إظهار أنها مدة غير مضمونة.
+- عدم تحويلها إلى موعد تسليم مؤكد.
+6.8 Product Actions
+الأزرار تعتمد على المنتج:
+- Order Now.
+- Customize Product.
+- Request a Quote.
+- Back to Catalogue.
+6.9 Related Products
+يمكن عرض منتجات مرتبطة من نفس التصنيف إذا كانت موجودة ومحددة في بيانات النظام.
+7. Design & Manufacturing Services
+Route: /services
+Independent Top-Level Section
+هذا القسم مستقل عن Product Catalogue، ولا يجوز إضافته كتصنيف خامس.
+
+مخصص للعملاء الذين لديهم فكرة أو تصميم أو مشروع يحتاج إلى تطوير وتصنيع.
+7.1 Services Hero
+- عنوان Design & Manufacturing Services.
+- وصف الخدمات.
+- صورة توضيحية.
+- CTA: Start a Custom Project.
+- CTA: Explore Our Methodology.
+7.2 Service Capabilities
+يجب عرض الخدمات التالية:
+1. 3D Design & Modeling.
+2. Product Development.
+3. Rapid Prototyping.
+4. Reverse Engineering.
+5. Testing & Refinement.
+6. Made-to-Order Custom Manufacturing.
+7. Product Customization.
+8. Usage Guidance & Training.
+كل خدمة لها:
+- اسم.
+- وصف.
+- أيقونة.
+- توضيح لما تتضمنه.
+بالنسبة إلى Reverse Engineering يجب عدم الإيحاء بأن الخدمة تشمل تجاوز حقوق الملكية الفكرية أو القيود القانونية.
+7.3 Six-Stage Methodology
+يجب إنشاء قسم تفصيلي للمراحل الست:
+1. Stage 01 – Need Identification
+   
+   تحديد الاستخدام المطلوب والأبعاد والكمية والأهداف الوظيفية والأولويات.
+2. Stage 02 – Design & Technical Assessment
+   
+   اختيار التصميم والمواد والتحقق من قابلية التصنيع DFM وتحديد نطاق العمل والتسعير.
+3. Stage 03 – Prototyping
+   
+   تطوير نموذج أولي أو عينة مادية عند الحاجة ومراجعة الملاءمة.
+4. Stage 04 – Testing & Refinement
+   
+   فحص الدقة والأداء وجودة السطح وتنفيذ التحسينات المتفق عليها.
+5. Stage 05 – Manufacturing & Delivery
+   
+   تصنيع المواصفات المعتمدة وإجراء فحص الجودة النهائي والتجهيز للتسليم.
+6. Stage 06 – Follow-up & Support
+   
+   إرشادات الاستخدام وجمع الملاحظات ومتابعة ما بعد التسليم.
+
+لكل مرحلة:
+- رقم.
+- عنوان AR/EN.
+- Description.
+- Key Activities.
+- Deliverables عند توفرها.
+7.4 Hybrid Manufacturing Model
+شرح أن EduCore تجمع بين:
+- In-house Digital Design.
+- In-house 3D Printing.
+- External Manufacturing Providers عند الحاجة.
+يجب عرض عوامل تقييم المشاريع:
+- Quality.
+- Cost.
+- Lead Time.
+7.5 Responsible Production
+قسم يوضح:
+- Material Fit.
+- Engineering Honesty.
+- Waste Reduction.
+- Resource Efficiency.
+- Print Optimization.
+- Reusable Modular Digital Assets.
+ويجب توضيح أن الشركة لا تقدم ضمانات أو شهادات سلامة أو تحمل ميكانيكي أو مقاومة حرارية دون تحقق تقني صريح.
+7.6 Custom Manufacturing Request Form
+نموذج طلب مشروع مستقل، ويحتوي على:
+
+A. Project Information
+- Project Title.
+- Project Type.
+- Project Description.
+- Intended Use.
+- Technical Requirements.
+B. Dimensions & Specifications
+- Length.
+- Width.
+- Height.
+- Unit.
+- Material Preferences.
+- Functional Requirements.
+C. Quantity & Timeline
+- Required Quantity.
+- Target Deadline.
+- Project Priority إذا كانت مدعومة.
+D. Contact Information
+- Full Name.
+- Email.
+- Phone.
+- Organization (Optional).
+- City.
+- Country.
+E. Attachments
+- CAD Files.
+- Reference Images.
+- Sketches.
+- PDF Documents.
+F. Consent
+- Privacy Policy Consent.
+- Confirmation of Information Accuracy.
+الأزرار:
+- Upload Files.
+- Remove File.
+- Replace File.
+- Save / Continue عند دعم المسودة.
+- Review Request.
+- Submit Request.
+8. Social Impact & Educational Solutions
+Route: /social-impact
+
+هذه الصفحة تمثل المسار التعليمي والاجتماعي لـEduCore.
+8.1 Social Impact Hero
+- عنوان الصفحة.
+- وصف المهمة التعليمية.
+- صورة تعليمية توضيحية.
+- CTA: Submit Educational Need.
+- CTA: Become a Partner.
+8.2 Educational Philosophy
+يجب عرض المبادئ التعليمية الأربعة:
+1. Experiential & Sensory Learning.
+2. Purposeful EdTech & Innovation.
+3. Interactive Facilitation & Group Work.
+4. Tangible Ideas.
+كل مبدأ يتضمن:
+- عنوان.
+- وصف.
+- أيقونة أو رسم.
+- تطبيقه في العملية التعليمية.
+8.3 Target Beneficiaries
+عرض الفئات المستهدفة:
+- Public Schools.
+- Private Schools.
+- Community Schools.
+- Learning Centers.
+- Educational Institutions.
+مع توضيح أولوية المؤسسات الأقل قدرة على الوصول إلى الأدوات التعليمية المتخصصة.
+8.4 Three-Tier Hybrid Access Model
+Tier 1 – Full Price
+
+المؤسسات القادرة على تغطية التكلفة الكاملة للتصميم والتطوير والإنتاج.
+
+Tier 2 – Subsidized Access
+
+المؤسسات التي تحصل على دعم جزئي بناءً على الاحتياج المؤسسي والموارد المتاحة.
+
+Tier 3 – Sponsored / No-Cost Access
+
+المؤسسات ذات الأولوية التي تغطي تكاليفها من خلال تمويل الشركاء أو الميزانية الاجتماعية المعتمدة.
+
+
+يجب عدم إظهار نسب خصم أو ميزانيات أو شروط أهلية نهائية غير معتمدة.
+8.5 Educational Tool Co-Design Workflow
+عرض عملية التعاون التعليمية:
+1. Diagnose Classroom Challenge.
+2. Develop Prototype.
+3. Review Usability.
+4. Produce & Deliver Tool.
+5. Provide Usage Guide.
+6. Gather Field Feedback & Measurement Data.
+8.6 Impact Measurement Framework
+يجب التفريق بين Outputs وLearning Outcomes.
+Dimension	البيانات التي يمكن عرضها
+Reach & Access	المؤسسات المستفيدة والأدوات المسلمة والمستخدمون
+Usage & Relevance	ملاحظات المعلمين والمقابلات والاستبيانات وسجلات الاستخدام
+Learning & Development	تقييمات قبل وبعد عند توفر أدوات قياس صحيحة
+Impact Efficiency	تكلفة الحل والدعم والموارد والمؤسسات المخدومة
+لا تعرض نتائج تعليمية أو أعداد مستفيدين غير موثقة.
+8.7 School / Teacher Educational Need Form
+نموذج مستقل للمدارس والمعلمين.
+
+الحقول:
+- Teacher / Contact Name.
+- School / Institution Name.
+- Email.
+- Phone.
+- Institution Type.
+- City.
+- Country.
+- Grade Level.
+- Subject.
+- Classroom Challenge.
+- Educational Need Description.
+- Desired Learning Tool.
+- Expected Quantity.
+- Available Resources / Constraints.
+- Target Date.
+- Additional Notes.
+- Privacy Consent.
+الأزرار:
+- Submit Educational Need.
+- Clear Form.
+- Review Information.
+8.8 Donor / NGO / Partner Collaboration Form
+نموذج منفصل للشركاء والجهات الداعمة.
+
+الحقول:
+- Organization Name.
+- Organization Type.
+- Contact Person.
+- Email.
+- Phone.
+- Country / City.
+- Collaboration Type.
+- Proposed Initiative.
+- Target Beneficiaries.
+- Potential Funding / Sponsorship Details عند تقديمها.
+- Collaboration Description.
+- Additional Documents.
+- Privacy Consent.
+أنواع التعاون:
+- Sponsorship.
+- Educational Tool Funding.
+- Community Makerspace.
+- Institutional Collaboration.
+- Strategic Partnership.
+يجب أن يكون كل نموذج مرتبطاً بعملية حفظ مستقلة في النظام، مع رقم مرجعي.
+9. Projects & Case Studies
+Route: /projects
+9.1 Projects Page Header
+- Title.
+- Description.
+- Breadcrumb.
+9.2 Projects Listing
+كل بطاقة مشروع تحتوي على:
+- Project Image.
+- Project Title AR/EN.
+- Category / Track.
+- Short Description.
+- Project Status.
+- View Case Study.
+9.3 Project Status Badges
+الحالات:
+- Planned.
+- In Progress.
+- Completed.
+- Under Evaluation.
+يجب أن تكون الحالات ظاهرة بوضوح، وألا يظهر مشروع غير منشور للعامة.
+9.4 Al-Balqa Grade 6 Geography Pilot
+هذه دراسة الحالة الأساسية المطلوب إدراجها.
+
+صفحة تفاصيل المشروع تعرض:
+
+Project Overview
+- اسم المشروع.
+- المرحلة الدراسية.
+- المجال: Geography.
+- وصف عام.
+Background
+
+- الخلفية التعليمية.
+
+Identified Need
+
+- الاحتياج أو المشكلة التي جرى تحديدها.
+
+Solution Developed
+
+- الحل أو الأداة التي تم تطويرها.
+
+EduCore's Role
+
+- دور الشركة في المشروع.
+
+Project Status
+
+- الحالة المعتمدة.
+
+Verified Evidence & Findings
+
+- الأدلة والنتائج الموثقة فقط.
+
+Limitations / Next Steps
+- القيود.
+- الأمور التي تحتاج متابعة.
+- الخطوات المستقبلية.
+لا يجوز تحويل تنفيذ تجربة ميدانية إلى ادعاء بتحقيق تحسن تعليمي مثبت إذا لم توجد أدلة قياس.
+9.5 Future Projects
+- عرض المشاريع التي ينشئها Admin.
+- إخفاء المشاريع غير المنشورة.
+- عدم عرض Sample Data على أنها مشاريع حقيقية.
+- إظهار Sample Data – Not a Real Project إذا استُخدمت بيانات مؤقتة أثناء التطوير.
+10. Order / Custom Request Hub
+Route: /order
+Core Functional Workflow
+هذه الصفحة من أهم صفحات المشروع، لأنها تربط واجهة المستخدم بالعمليات الفعلية للشركة.
+
+يجب أن يكون هناك فصل واضح بين ثلاثة مسارات.
+10.1 Request Type Selection
+عند دخول المستخدم إلى الصفحة تظهر ثلاث بطاقات:
+A. Catalogue Product Order / Customization
+
+طلب منتج من المنتجات الأربعة الموجودة في الكتالوج.
+
+Route: Catalogue Order
+Product-based
+
+B. Custom Design & Manufacturing RFQ
+
+طلب تصميم أو تطوير أو تصنيع منتج جديد.
+
+Route: Custom Service RFQ
+Independent Service
+
+C. Educational Impact / Partnership Inquiry
+
+طلب تعليمي أو طلب تعاون أو شراكة.
+
+Route: Educational / Partnership Inquiry
+
+
+كل بطاقة تحتوي على:
+- Icon.
+- Title.
+- Description.
+- Select This Path.
+10.2 Catalogue Product Order Form
+عند اختيار المسار الأول، تظهر:
+
+Product Selection
+- Select Product.
+- Category.
+- Product Name.
+- Product Image.
+- Availability Status.
+Product Configuration
+- Color.
+- Dimensions.
+- Custom Text.
+- Material.
+- Quantity.
+Pricing
+- Fixed Price.
+- Estimated Price.
+- Request a Quote.
+Customer Details
+- Name.
+- Email.
+- Phone.
+- Organization (Optional).
+- City.
+- Country.
+Order Details
+- Target Deadline.
+- Additional Notes.
+- Technical Requirements.
+10.3 Custom Design & Manufacturing RFQ Form
+المسار الثاني يعرض نموذجاً مستقلاً يحتوي على:
+- Project Title.
+- Project Type.
+- Detailed Project Description.
+- Intended Use.
+- Functional Requirements.
+- Dimensions.
+- Material Preferences.
+- Quantity.
+- Target Deadline.
+- Reference Images.
+- Sketches.
+- CAD Files.
+- PDF Files.
+- Customer Name.
+- Email.
+- Phone.
+- Organization.
+- City.
+- Country.
+- Additional Notes.
+- Privacy Consent.
+10.4 General / Educational Inquiry Form
+المسار الثالث يسمح بإرسال استفسار عام أو طلب متعلق بالأثر التعليمي والشراكات.
+
+الحقول الأساسية:
+- Inquiry Type.
+- Name.
+- Organization.
+- Email.
+- Phone.
+- Location.
+- Subject.
+- Message.
+- Attachments عند دعمها.
+- Privacy Consent.
+10.5 File Upload Component
+يجب بناء مكون رفع ملفات قابل لإعادة الاستخدام.
+
+الصيغ المسموح بها وفق الملف:
+- STL.
+- OBJ.
+- STEP.
+- STP.
+- DXF.
+- ZIP.
+- PNG.
+- JPG.
+- JPEG.
+- PDF.
+الحدود المذكورة في مواصفات رحلة الطلب:
+- 25MB كحد أقصى لكل ملف.
+- حتى 5 ملفات.
+الواجهة يجب أن تعرض:
+- Drag & Drop Area.
+- Browse Files.
+- قائمة الملفات.
+- اسم كل ملف.
+- حجم الملف.
+- نوع الملف.
+- حالة الرفع.
+- نسبة تقدم الرفع.
+- زر Remove.
+- زر Retry عند فشل الرفع.
+- رسائل رفض الصيغ غير المسموحة.
+- رسائل تجاوز الحجم.
+- رسالة تجاوز عدد الملفات.
+يجب إجراء التحقق في الواجهة، مع الاعتماد على تحقق الـBackend أيضاً.
+10.6 Pre-Submission Review Screen
+قبل الإرسال، يجب إظهار شاشة مراجعة كاملة.
+
+تحتوي على:
+
+Request Information
+- نوع الطلب.
+- المنتجات أو المشروع.
+- التصنيف.
+- الخيارات المحددة.
+Pricing Information
+- نوع التسعير.
+- السعر الثابت أو التقديري عند توفره.
+- تحذير السعر التقديري إن كان مطبقاً.
+Customer Information
+
+- بيانات العميل.
+
+Attachments
+
+- أسماء الملفات المرفوعة.
+
+Privacy Consent
+
+- Checkbox إلزامي للموافقة على سياسة الخصوصية.
+
+الأزرار:
+- Edit Information.
+- Back.
+- Confirm & Submit.
+10.7 Submission Processing Screen
+عند الضغط على Submit:
+- تعطيل زر الإرسال مؤقتاً.
+- منع تكرار إرسال نفس الطلب.
+- إظهار Loading State.
+- إرسال البيانات والملفات إلى الـBackend.
+- انتظار نتيجة الحفظ الفعلية.
+مهم: لا تعرض Success إذا فشل الحفظ في قاعدة البيانات.
+10.8 Submission Confirmation Screen
+عند نجاح الحفظ:
+- Success Message.
+- Request Type.
+- Unique Reference ID.
+- Submission Date.
+- Summary.
+- Next Steps.
+- Link to Track Order.
+مثال رقم مرجعي توضيحي:
+
+EDU-2026-00142
+
+يجب أن يأتي الرقم الحقيقي من الـBackend وليس أن يتم توليده بصورة مستقلة من المتصفح.
+
+الأزرار:
+- Track Your Request.
+- Back to Home.
+- Copy Reference ID.
+11. Order Tracking
+Route: /track-order
+
+هذه صفحة إلزامية.
+11.1 Tracking Search Form
+الحقول:
+- Order / Request Reference ID.
+- Email أو Phone.
+الأزرار:
+- Track Request.
+- Clear.
+يجب أن يطلب النظام رقم المرجع مع وسيلة تحقق إضافية، ولا يجوز كشف معلومات الطلب بمجرد معرفة رقم المرجع.
+11.2 Tracking Result
+بعد نجاح التحقق، تعرض:
+
+Request Summary
+- Reference ID.
+- Request Type.
+- Submission Date.
+- Current Status.
+Status Timeline
+
+الحالات التي يجب أن تدعمها الواجهة:
+1. New.
+2. Under Review.
+3. Needs Additional Info.
+4. Preparing Quote.
+5. Quote Sent.
+6. Awaiting Client Approval.
+7. Approved.
+8. In Production.
+9. Ready for Delivery.
+10. Completed.
+11. Rejected.
+12. Cancelled.
+يجب التعامل مع الحالات النهائية بشكل منفصل عن مسار التقدم الطبيعي.
+11.3 Status History
+كل تحديث يعرض:
+- Status.
+- Timestamp.
+- Client-facing Note إذا وجدت.
+لا تعرض Internal Notes الخاصة بالإدارة.
+11.4 Quotation Information
+عندما يوجد عرض سعر:
+- Quotation Number.
+- Quotation Date.
+- Valid Until.
+- Quotation Status.
+- Price Breakdown.
+- Total.
+- Terms.
+- PDF Download إذا توفر.
+11.5 Client Quotation Actions
+حسب حالة عرض السعر، يجب دعم:
+- Accept Quotation.
+- Request Revision.
+قبل تنفيذ الإجراء:
+- إظهار ملخص العرض.
+- طلب تأكيد العميل.
+- تسجيل الإجراء في النظام.
+- عرض نتيجة العملية.
+11.6 Additional Information Request
+إذا كانت الحالة Needs Additional Info:
+- عرض رسالة الإدارة الموجهة للعميل.
+- عرض الحقول أو الملفات المطلوبة.
+- تقديم وسيلة إرسال المعلومات المطلوبة.
+- إظهار حالة الإرسال.
+11.7 Tracking Error States
+- Invalid Reference ID.
+- Email / Phone Mismatch.
+- Request Not Found.
+- Server Error.
+- Network Error.
+- Loading.
+يجب عدم كشف ما إذا كان رقم الطلب موجوداً عند فشل التحقق بطريقة تسمح باستكشاف طلبات الآخرين.
+12. Contact & Support
+12.1 Contact Page
+Route: /contact
+
+المكونات:
+- Contact Hero.
+- Company Information.
+- Location: Amman, Jordan.
+- Contact Details.
+- Contact Form.
+- Privacy Consent.
+النموذج:
+- Name.
+- Email.
+- Phone.
+- Organization (Optional).
+- Subject.
+- Inquiry Type.
+- Message.
+- Attachments عند دعمها.
+- Privacy Consent.
+الأزرار:
+- Submit Message.
+- Clear Form.
+يجب حفظ الاستفسارات في النظام، وليس الاكتفاء بفتح برنامج البريد الإلكتروني.
+12.2 FAQ Page
+Route: /faq
+
+المكونات:
+- FAQ Header.
+- Search FAQ.
+- Category Filters إذا كانت الأسئلة مصنفة.
+- Accordion Questions.
+- Accordion Answers.
+- Contact Support CTA.
+التفاعلات:
+- فتح السؤال.
+- إغلاق السؤال.
+- البحث في الأسئلة.
+- عرض Empty State.
+- المحافظة على اللغة المختارة.
+الأسئلة والأجوبة يجب أن تكون قابلة للإدارة من CMS.
+12.3 Privacy Policy
+Route: /privacy
+
+يجب أن تعرض:
+- البيانات التي يتم جمعها.
+- استخدام البيانات.
+- التعامل مع الملفات المرفوعة.
+- حماية معلومات العملاء.
+- الوصول إلى الطلبات.
+- الاحتفاظ بالبيانات.
+- حقوق المستخدم.
+- قنوات التواصل المتعلقة بالخصوصية.
+المحتوى قابل للتعديل من الإدارة.
+12.4 Terms & Conditions
+Route: /terms
+
+يجب أن تعرض:
+- الشروط العامة.
+- شروط الطلب.
+- شروط الخدمات المخصصة.
+- عروض الأسعار.
+- صلاحية عروض الأسعار.
+- استخدام الملفات المرفوعة.
+- المسؤوليات.
+- القيود الفنية.
+- سياسة الإلغاء والطلبات.
+12.5 Order / Cancellation Policy
+السياسة يجب أن تكون قابلة للتعديل من الإدارة، ولا يتم افتراض رسوم إلغاء أو استرجاع أو مواعيد توصيل غير معتمدة.
+13. Authentication – تسجيل الدخول والصلاحيات
+13.1 Admin Login
+Route: /admin/login
+
+الشاشة تتضمن:
+- EduCore Logo.
+- Login Title.
+- Email / Username.
+- Password.
+- Show / Hide Password.
+- Remember Me إذا كان متوافقاً مع آلية الجلسات.
+- Login Button.
+- Loading State.
+- Validation Errors.
+- Authentication Error.
+- Account Lockout / Rate Limit Message.
+لا يوجد تسجيل حساب Admin عام مفتوح للزوار.
+13.2 Session Handling
+الـFrontend يجب أن يتعامل مع:
+- التحقق من حالة تسجيل الدخول.
+- تحميل بيانات المستخدم.
+- تحميل Role وPermissions.
+- انتهاء صلاحية الجلسة.
+- تسجيل الخروج.
+- إعادة توجيه المستخدم إلى Login عند انتهاء الجلسة.
+- منع عرض صفحات الإدارة للمستخدم غير المصرح له.
+13.3 Access Denied
+Route: /admin/unauthorized
+
+تحتوي على:
+- رسالة عدم امتلاك الصلاحية.
+- زر الرجوع إلى Dashboard إذا كان مسموحاً.
+- زر تسجيل الخروج.
+13.4 User Roles
+الوظيفة	Super Admin	Editor / Operations
+Dashboard	نعم	نعم
+Products	نعم	نعم
+Pricing Rules	نعم	حسب الصلاحيات المعتمدة
+Orders	نعم	نعم
+Custom RFQs	نعم	نعم
+Quotations	نعم	نعم
+Clients	نعم	حسب الصلاحيات
+CMS	نعم	نعم
+Case Studies	نعم	نعم
+Users Management	نعم	لا
+System Settings	نعم	لا
+User Deletion	نعم	لا
+Audit Logs	نعم	حسب الصلاحيات المعتمدة
+التحقق من الصلاحيات يجب أن يتم في الـBackend أيضاً، وليس فقط بإخفاء الأزرار.
+14. Admin Dashboard – لوحة الإدارة
+Base Route: /admin/*
+Mandatory – 15% Evaluation
+يجب بناء لوحة إدارة متكاملة تسمح لفريق EduCore بتشغيل الموقع وإدارة بياناته دون الحاجة لتدخل المطور في العمليات اليومية.
+14.1 Admin Layout
+Sidebar
+العناصر:
+1. Dashboard.
+2. Products.
+3. Pricing Rules.
+4. Catalogue Orders.
+5. Custom Service RFQs.
+6. Quotations.
+7. Clients & Institutions.
+8. CMS Pages.
+9. Social Impact.
+10. Case Studies.
+11. Users & Roles.
+12. Reports & Exports.
+13. Activity Logs.
+14. Settings.
+Admin Topbar
+- Sidebar Toggle.
+- Current Page Title.
+- Search إذا كان مدعوماً.
+- Notifications.
+- Language Switcher.
+- Admin Profile.
+- User Role.
+- Logout.
+Admin Footer
+- Application Version عند توفره.
+- Copyright.
+- System Information عند الحاجة.
+15. Admin Dashboard Overview
+Route: /admin
+
+هذه هي الشاشة الأولى بعد تسجيل الدخول.
+15.1 KPI Cards
+يجب عرض:
+- Total New Requests.
+- Catalogue Orders.
+- Custom Service RFQs.
+- Requests by Status.
+- Recent Inquiries.
+- Active Products Count.
+كل بطاقة تتضمن:
+- Title.
+- Value.
+- Icon.
+- رابط View Details.
+15.2 Requests by Status
+رسم أو إحصائية توضح عدد الطلبات في كل حالة.
+
+يجب أن تكون البيانات مستخرجة من الـBackend.
+15.3 Recent Inquiries
+جدول يحتوي على:
+- Reference ID.
+- Customer Name.
+- Request Type.
+- Submission Date.
+- Status.
+- View Details.
+15.4 Quick Actions
+اختصارات إلى:
+- Add Product.
+- View Catalogue Orders.
+- View Custom RFQs.
+- Create Quotation.
+- Manage CMS.
+15.5 Dashboard States
+- Loading.
+- No Data.
+- API Error.
+- Permission Error.
+16. Admin Product Management
+Route: /admin/products
+16.1 Products List
+الجدول يجب أن يحتوي على:
+- Product Image.
+- Product Name.
+- SKU إذا كان متوفراً.
+- Category.
+- Availability Status.
+- Pricing Mode.
+- Price إذا كان متوفراً.
+- Visibility.
+- Last Updated.
+- Actions.
+16.2 Product Filters
+- Search.
+- Category.
+- Availability Status.
+- Pricing Mode.
+- Visibility.
+- Created Date إذا كان مدعوماً.
+16.3 Table Actions
+- View.
+- Edit.
+- Hide.
+- Show.
+- Soft Delete.
+عمليات الحذف والإخفاء يجب أن تتضمن تأكيداً واضحاً.
+16.4 Add Product
+Route: /admin/products/new
+
+نموذج إضافة منتج يحتوي على:
+
+General Information
+- Product Name AR.
+- Product Name EN.
+- Slug.
+- SKU.
+- Category.
+- Short Description AR/EN.
+- Full Description AR/EN.
+Technical Specifications
+- Dimensions.
+- Material.
+- Technical Details.
+- Intended Use.
+- Additional Specifications.
+Availability
+- Available to Order.
+- Customizable.
+- Made to Order.
+Pricing
+- Fixed.
+- Estimated.
+- RFQ.
+Lead Time
+- Estimated Lead Time إذا كان متوفراً.
+- Non-guarantee Disclaimer.
+Images
+- Upload Multiple Images.
+- Set Primary Image.
+- Remove Image.
+- Image Ordering.
+- Conceptual Render Flag لكل صورة.
+Publishing
+- Draft / Published.
+- Visible / Hidden.
+الأزرار:
+- Save Draft.
+- Publish.
+- Cancel.
+16.5 Edit Product
+نفس حقول الإضافة، مع:
+- تحميل البيانات الحالية.
+- تعديل الحقول.
+- إضافة الصور.
+- حذف الصور.
+- تغيير الصورة الرئيسية.
+- تعديل حالة النشر.
+- حفظ التغييرات.
+16.6 Product Preview
+عرض معاينة للمنتج كما سيظهر في الموقع العام، باللغتين.
+16.7 Category Management
+يجب الحفاظ على التصنيفات الأربعة المعتمدة:
+- Home & Lifestyle.
+- Gifts & Corporate Products.
+- Educational & Interactive Tools.
+- Functional & Engineering Components.
+لا يجوز إنشاء تصنيف خامس للخدمات المخصصة.
+17. Dynamic Options & Pricing Rules
+Route: /admin/pricing-rules
+
+هذه الشاشة مسؤولة عن إعداد خيارات المنتجات وقواعد حساب الأسعار.
+17.1 Pricing Rules List
+- Rule Name.
+- Associated Product.
+- Pricing Mode.
+- Currency.
+- Active Status.
+- Last Updated.
+- Edit Action.
+17.2 Product Option Groups
+يجب السماح بإنشاء مجموعات خيارات مرتبطة بالمنتج.
+
+أنواع الخيارات:
+- Color Swatches.
+- Dimensions.
+- Custom Text / Engraving.
+- Material.
+- Quantity Tiers.
+كل مجموعة تتضمن:
+- Group Name.
+- Option Type.
+- Required / Optional.
+- Available Values.
+- Default Value.
+- Active / Inactive.
+17.3 Fixed Pricing Configuration
+الحقول:
+- Unit Price.
+- Currency.
+- Active Status.
+السلوك:
+- حساب Line Total حسب الكمية.
+- إظهار السعر الحقيقي المعتمد.
+- عدم اختراع أسعار افتراضية.
+17.4 Estimated Pricing Configuration
+الحقول:
+- Base Price.
+- Option Price Deltas.
+- Multipliers.
+- Quantity Tiers.
+- Currency.
+- Active Status.
+السلوك:
+- تطبيق قواعد السعر حسب الخيارات.
+- إعادة الحساب عند تغيير الخيارات.
+- إظهار السعر التقديري للعميل.
+- إظهار تحذير أن السعر غير نهائي.
+17.5 RFQ Configuration
+- إيقاف عرض السعر المباشر.
+- إظهار Request a Quote.
+- توجيه الطلب إلى مراجعة الإدارة.
+17.6 Currency Settings
+العملة يجب أن تكون قابلة للضبط.
+
+مثال العملات المذكورة في الملف:
+- JOD.
+- USD.
+لكن اختيار العملة الفعلية لا يجوز افتراضه؛ يجب أن يعتمد على إعدادات EduCore.
+17.7 Pricing Preview
+أداة معاينة توضح كيف سيظهر التسعير للعميل عند اختيار الخيارات المختلفة.
+18. Admin Catalogue Orders Management
+Route: /admin/orders
+
+يجب فصل طلبات الكتالوج عن طلبات الخدمات المخصصة.
+18.1 Orders List
+الجدول:
+- Reference ID.
+- Customer Name.
+- Product.
+- Category.
+- Quantity.
+- Pricing Mode.
+- Order Date.
+- Status.
+- Assigned Staff.
+- Actions.
+18.2 Orders Filters
+- Search Reference ID.
+- Search Customer.
+- Product.
+- Category.
+- Status.
+- Date Range.
+- Pricing Mode.
+- Assigned Staff.
+18.3 Order Details
+Route: /admin/orders/:id
+
+المكونات:
+
+Order Overview
+- Reference ID.
+- Request Date.
+- Order Type.
+- Current Status.
+Customer Information
+- Name.
+- Email.
+- Phone.
+- Organization.
+- City.
+- Country.
+Product Information
+- Product.
+- Category.
+- Selected Options.
+- Quantity.
+- Specifications.
+Pricing Information
+- Pricing Mode.
+- Calculated Estimate أو Fixed Price.
+- Currency.
+- Quotation Information.
+Attachments
+- File Name.
+- File Type.
+- File Size.
+- Preview عند دعم النوع.
+- Secure Download.
+Internal Notes
+- Notes List.
+- Add Internal Note.
+- Note Author.
+- Timestamp.
+Assignment
+- Assigned Staff.
+- Change Assignment.
+18.4 Order Status Management
+يجب دعم تغيير حالة الطلب حسب دورة الحياة المعتمدة.
+- New.
+- Under Review.
+- Needs Additional Info.
+- Preparing Quote.
+- Quote Sent.
+- Awaiting Client Approval.
+- Approved.
+- In Production.
+- Ready for Delivery.
+- Completed.
+- Rejected.
+- Cancelled.
+عند تغيير الحالة:
+- اختيار الحالة الجديدة.
+- إدخال ملاحظة داخلية اختيارياً.
+- إضافة ملاحظة موجهة للعميل إذا لزم.
+- إظهار Confirmation.
+- حفظ التغيير.
+- تحديث Timeline.
+- تسجيل العملية في Audit Log.
+18.5 Order Detail Actions
+- Update Status.
+- Add Internal Note.
+- Assign Staff.
+- Request Additional Information.
+- Create Quotation.
+- View Customer.
+- View Attachments.
+19. Admin Custom Service RFQs
+Route: /admin/custom-rfqs
+
+هذه الشاشة منفصلة عن Catalogue Orders.
+19.1 RFQs List
+الجدول:
+- Reference ID.
+- Customer Name.
+- Project Title.
+- Organization.
+- Submission Date.
+- Target Deadline.
+- Status.
+- Assigned Staff.
+- Actions.
+19.2 RFQ Filters
+- Search.
+- Status.
+- Date Range.
+- Project Type.
+- Assigned Staff.
+- Organization.
+19.3 RFQ Details
+Project Information
+- Project Title.
+- Project Type.
+- Description.
+- Intended Use.
+- Technical Requirements.
+Specifications
+- Dimensions.
+- Material.
+- Quantity.
+- Deadline.
+Customer
+- Contact Details.
+- Organization.
+- Location.
+Attachments
+- CAD Files.
+- Images.
+- Sketches.
+- PDF Documents.
+Internal Notes
+- Add Note.
+- Notes History.
+Actions
+- Update Status.
+- Assign Staff.
+- Request Clarification.
+- Create Quotation.
+- Download Files.
+20. Admin Quotation Management
+Route: /admin/quotations
+20.1 Quotations List
+- Quote Number.
+- Request Reference ID.
+- Customer.
+- Quote Date.
+- Total Amount.
+- Currency.
+- Validity Date.
+- Quote Status.
+- Actions.
+20.2 Quotation Status
+يجب دعم:
+- Draft.
+- Sent.
+- Accepted.
+- Revision Requested.
+- Expired.
+20.3 Create Quotation
+Route: /admin/quotations/new
+
+حقول العرض:
+
+Basic Information
+- Related Order / RFQ.
+- Customer.
+- Quotation Number.
+- Date.
+- Valid Until.
+Itemized Breakdown
+- Item Description.
+- Quantity.
+- Unit Cost.
+- Line Total.
+Additional Charges
+- Design Fee.
+- Other approved charges عند الحاجة.
+Summary
+- Subtotal.
+- Total.
+- Currency.
+Terms
+- Quotation Terms.
+- Validity Conditions.
+- Additional Notes.
+20.4 Quotation Actions
+- Save Draft.
+- Generate Quotation.
+- Upload PDF.
+- Preview PDF.
+- Send Quote.
+- Edit Quote.
+- Track Quote Status.
+20.5 Quotation Details
+- Quote Information.
+- Itemized Breakdown.
+- Attached PDF.
+- Related Request.
+- Status History.
+- Client Approval / Revision History.
+لا يجوز افتراض ضريبة أو شحن أو شروط دفع أو أسعار غير معتمدة.
+21. Admin Clients & Institutions – CRM
+Route: /admin/clients
+21.1 Clients List
+الجدول:
+- Client Name.
+- Email.
+- Phone.
+- Organization.
+- Organization Type.
+- City.
+- Country.
+- Total Requests.
+- Last Activity.
+21.2 Client Filters
+- Search Name.
+- Email.
+- Organization Type.
+- Location.
+21.3 Client Details
+Profile
+- Contact Details.
+- Organization.
+- Type.
+- Location.
+Historical Records
+- Catalogue Orders.
+- Custom RFQs.
+- Quotations.
+- General Inquiries.
+- Educational Inquiries.
+21.4 Client Actions
+- View Profile.
+- View Request History.
+- View Related Quotations.
+البيانات يجب أن تظهر حسب صلاحيات المستخدم.
+22. Admin CMS – إدارة محتوى الموقع
+Route: /admin/cms
+
+الهدف هو أن يستطيع فريق EduCore تعديل محتوى الموقع دون الحاجة إلى تعديل الكود.
+22.1 CMS Pages List
+- Home.
+- About.
+- Services.
+- Social Impact.
+- Contact.
+- FAQ.
+- Privacy.
+- Terms.
+22.2 Bilingual Content Editor
+لكل محتوى:
+- Arabic Content.
+- English Content.
+- Page Section.
+- Title.
+- Description.
+- Rich Text Content عند الحاجة.
+- Visibility.
+- Publish Status.
+22.3 Content Sections
+يجب أن يدعم CMS تحرير:
+- Vision.
+- Mission.
+- Core Values.
+- About / Origin Story.
+- Services Descriptions.
+- Social Impact Access Tier Notes.
+- FAQs.
+- Contact Details.
+- Legal / Policy Pages.
+22.4 CMS Actions
+- Edit.
+- Save Draft.
+- Preview.
+- Publish.
+- Hide.
+- Update Arabic.
+- Update English.
+22.5 CMS Preview
+يجب توفير معاينة:
+- Arabic RTL.
+- English LTR.
+- Desktop.
+- Mobile.
+23. Admin Social Impact Management
+Route: /admin/social-impact
+
+الشاشة مسؤولة عن إدارة بيانات البرامج التعليمية والأثر الاجتماعي.
+
+المكونات:
+- Educational Philosophy Content.
+- Target Institutions.
+- Access Tier Descriptions.
+- Co-Design Workflow.
+- Impact Measurement Dimensions.
+- Educational Need Inquiries.
+- Partner / Donor Inquiries.
+العمليات:
+- View Inquiry.
+- Update Inquiry Status.
+- Add Internal Note.
+- Assign Staff.
+- Manage Content.
+- Publish / Hide Content.
+لا يسمح بإظهار أرقام أو مقاييس غير معتمدة.
+24. Admin Case Studies Management
+Route: /admin/case-studies
+24.1 Case Studies List
+- Title.
+- Category / Track.
+- Status.
+- Publication Visibility.
+- Last Updated.
+- Actions.
+24.2 Create / Edit Case Study
+الحقول:
+- Title AR.
+- Title EN.
+- Category / Track.
+- Background.
+- Identified Need.
+- Solution Developed.
+- EduCore's Role.
+- Project Status.
+- Verified Evidence & Findings.
+- Limitations / Next Steps.
+- Images / Media عند الحاجة.
+- Publication Visibility Toggle.
+24.3 Case Study Actions
+- Create.
+- Edit.
+- Save Draft.
+- Publish.
+- Hide.
+- Preview.
+- Delete حسب الصلاحية.
+24.4 Impact Metrics Management
+- Add Verified Metric.
+- Metric Name.
+- Description.
+- Value.
+- Measurement Period.
+- Verification Information.
+- Publication Status.
+يجب منع عرض المقاييس غير المعتمدة.
+25. Admin Users & Roles Management
+Route: /admin/users
+
+هذا القسم متاح للـSuper Admin فقط.
+25.1 Users List
+الجدول:
+- User Name.
+- Email.
+- Role.
+- Account Status.
+- Created Date.
+- Last Login.
+- Actions.
+25.2 Create User
+الحقول:
+- Full Name.
+- Email.
+- Password / Invitation Flow حسب آلية المصادقة.
+- Role.
+- Account Status.
+الأدوار الأساسية:
+- Super Admin.
+- Editor / Operations Staff.
+25.3 Edit User
+- تعديل الاسم.
+- تعديل الدور.
+- تغيير حالة الحساب.
+- إعادة ضبط الوصول وفق آلية النظام.
+25.4 User Actions
+- Add User.
+- Edit User.
+- Disable User.
+- Enable User.
+- Delete User إذا سمحت الصلاحيات والسياسات.
+- Confirm Action.
+يجب عدم منح Editor صلاحية إدارة المستخدمين أو حذفهم.
+26. Admin Reports & Data Export
+Route: /admin/reports
+
+يجب أن تدعم الواجهة تصدير:
+1. Catalogue Orders.
+2. Custom Service RFQs.
+3. Quotations.
+4. Client Inquiries.
+26.1 Reports Filters
+- Date Range.
+- Request Type.
+- Status.
+- Customer.
+- Product Category.
+- Quotation Status.
+26.2 Export Actions
+- Export CSV.
+- Export Excel (.xlsx).
+26.3 Export Behavior
+- تصدير البيانات حسب الفلاتر الحالية.
+- إظهار Loading أثناء تجهيز التقرير.
+- إظهار Success عند نجاح التصدير.
+- إظهار Error عند الفشل.
+- مراعاة خصوصية بيانات العملاء.
+- عدم تصدير بيانات لا يملك المستخدم صلاحية الوصول إليها.
+27. Admin Activity & Audit Logs
+Route: /admin/activity-logs
+
+يجب عرض سجل زمني للعمليات الإدارية.
+27.1 Audit Log Table
+الأعمدة:
+- Timestamp.
+- Admin User.
+- User ID.
+- Action Type.
+- Target Entity.
+- Entity Reference.
+- Description.
+27.2 Required Logged Activities
+- Admin Login.
+- Product Updates.
+- Pricing Updates.
+- Order Status Changes.
+- Quotation Issuances.
+27.3 Filters
+- User.
+- Action Type.
+- Date Range.
+- Entity Type.
+27.4 Log Details
+عرض تفاصيل الحدث:
+- المستخدم المنفذ.
+- وقت التنفيذ.
+- نوع العملية.
+- العنصر المتأثر.
+- التغييرات المسجلة عند توفرها.
+يجب أن يكون السجل للقراءة فقط في واجهة الإدارة، دون إمكانية تعديل الأحداث السابقة أو حذفها من قبل المستخدم العادي.
+28. Admin Settings
+Route: /admin/settings
+
+يجب توفير واجهة للإعدادات التي لا تزال خاضعة لموافقة إدارة EduCore.
+28.1 General Settings
+- Company Information.
+- Contact Information.
+- Default Language.
+- Default Currency.
+- Website Settings.
+28.2 Business Settings
+- Currency Configuration.
+- Pricing Configuration.
+- Order Status Configuration.
+- Quotation Validity Defaults.
+- Lead-Time Display Configuration.
+28.3 Governance Settings
+يجب أن تكون العناصر التالية قابلة للإعداد أو التعديل، لا أن تكون افتراضات ثابتة في الكود:
+- Vision.
+- Mission.
+- Core Values.
+- Brand Taglines.
+- Product SKUs.
+- Verified Product Images.
+- Product Specifications.
+- Commercial Prices.
+- Production Costs.
+- Tax Rates.
+- Shipping Charges.
+- Payment Terms.
+- Cancellation Policy.
+- Return Policy.
+- Warranty Policy.
+- Delivery SLA.
+- Educational Subsidy Criteria.
+- Partner Information.
+- Hosting / Notification Configurations.
+لا يعني ذلك أن جميع هذه الإعدادات تحتاج شاشة مستقلة؛ يمكن تنظيمها في Tabs أو Settings Sections.
+28.4 Profile Settings
+لكل مستخدم إداري:
+- Profile Information.
+- Display Name.
+- Email.
+- Change Password إذا كان مدعوماً.
+- Logout.
+29. الشاشات المشتركة والحالات التفاعلية
+هذه ليست تفاصيل تجميلية؛ يجب تنفيذها في الموقع العام ولوحة الإدارة.
+29.1 Loading Screens
+يجب وجود حالات تحميل لـ:
+- الصفحة.
+- بيانات المنتجات.
+- تفاصيل المنتج.
+- نتائج البحث.
+- الفلاتر.
+- تفاصيل الطلب.
+- عروض الأسعار.
+- Dashboard.
+- Admin Tables.
+- CMS Content.
+استخدم Skeletons مناسبة لطبيعة المحتوى، وليس شاشة فارغة.
+29.2 Empty States
+أمثلة:
+الشاشة	رسالة الحالة
+Products	No products found
+Orders	No orders available
+Quotations	No quotations available
+Clients	No clients found
+Case Studies	No published projects
+FAQ	No matching questions
+Notifications	No new notifications
+كل حالة فارغة يجب أن تحتوي على توضيح، وزر مناسب إذا كان هناك إجراء متاح.
+29.3 Error States
+يجب التعامل مع:
+- Network Error.
+- Server Error.
+- Unauthorized.
+- Forbidden.
+- Validation Error.
+- File Upload Error.
+- Session Expired.
+- Not Found.
+مع رسالة واضحة وإمكانية إعادة المحاولة عند ملاءمتها.
+29.4 Confirmation Dialogs
+يجب استخدامها في العمليات الحساسة:
+- Delete Product.
+- Hide Product.
+- Publish Content.
+- Change Order Status.
+- Send Quotation.
+- Accept Quotation.
+- Request Revision.
+- Disable User.
+- Delete User.
+29.5 Toast Notifications
+أنواعها:
+- Success.
+- Error.
+- Warning.
+- Information.
+أمثلة:
+- Product updated successfully.
+- Request submitted successfully.
+- File uploaded successfully.
+- Failed to save changes.
+29.6 Form Validation
+كل النماذج يجب أن تتضمن:
+- Required Fields.
+- Email Validation.
+- Phone Validation.
+- Numeric Validation.
+- Maximum Length.
+- Minimum Length.
+- File Type Validation.
+- File Size Validation.
+- Privacy Consent Validation.
+ويجب:
+- إظهار الخطأ قرب الحقل.
+- استخدام Labels واضحة.
+- الاحتفاظ بالقيم المدخلة عند الأخطاء التي تسمح بذلك.
+- التركيز على أول حقل غير صحيح عند الإرسال.
+30. Bilingual Support – Arabic & English
+Mandatory Across Entire Application
+هذه متطلب أساسي وليست ميزة إضافية.
+30.1 Language Switcher
+يجب أن يكون متاحاً في:
+- Public Header.
+- Admin Topbar.
+- الشاشات المناسبة على Mobile.
+اللغتان:
+- Arabic.
+- English.
+30.2 Arabic RTL
+عند اختيار العربية:
+- dir="rtl".
+- محاذاة النصوص.
+- عكس اتجاه Navigation.
+- عكس ترتيب العناصر عند الحاجة.
+- تعديل Positioning للأيقونات.
+- تعديل اتجاه Breadcrumbs.
+- ضبط الجداول.
+- ضبط النماذج.
+- ضبط القوائم المنسدلة.
+- دعم النصوص المختلطة والأرقام.
+30.3 English LTR
+عند اختيار الإنجليزية:
+- dir="ltr".
+- إعادة اتجاه الواجهات.
+- محاذاة النصوص.
+- ترتيب العناصر.
+- اتجاه Navigation.
+- اتجاه الجداول والنماذج.
+30.4 Route Preservation
+عند تغيير اللغة يجب الاحتفاظ بالصفحة الحالية.
+
+مثلاً:
+
+/products باللغة الإنجليزية
+
+يجب أن ينتقل إلى النسخة العربية من نفس الصفحة، وليس إلى الصفحة الرئيسية.
+
+ويجب المحافظة على:
+- Product Slug.
+- Query Parameters.
+- Search.
+- Filters.
+- الصفحة الحالية قدر الإمكان.
+30.5 Content Parity
+كل المحتوى يجب أن يدعم اللغتين:
+- Navigation.
+- Page Titles.
+- Descriptions.
+- Product Names.
+- Product Details.
+- Forms.
+- Validation Messages.
+- Status Badges.
+- Tables.
+- Admin Content.
+- Notifications.
+- Legal Pages.
+30.6 Translation Quality
+- عدم ترك نصوص أساسية بلغة واحدة فقط.
+- عدم استخدام ترجمة آلية غير مراجعة للنصوص المؤسسية النهائية.
+- المحافظة على معنى النص في اللغتين.
+- دعم طول النص المختلف دون كسر التصميم.
+31. Responsive Design
+يجب أن تعمل جميع الصفحات والوظائف على الأجهزة المختلفة.
+31.1 Mobile
+اختبار رسمي: 375px، والملف يشترط وظيفية كاملة ابتداءً من 360px.
+
+المتطلبات:
+- Mobile Navigation.
+- Responsive Product Cards.
+- Stacked Forms.
+- Touch-Friendly Buttons.
+- Responsive Images.
+- Mobile Modals.
+- Responsive Tables.
+- عدم وجود Horizontal Overflow غير مقصود.
+في Admin Tables يمكن استخدام:
+- Horizontal Scroll مضبوط.
+- أو Card Layout.
+- أو Column Prioritization.
+31.2 Tablet
+اختبار رسمي: 768px.
+- Tablet Navigation.
+- Grid Adjustments.
+- Sidebar Behavior.
+- Responsive Forms.
+- Responsive Dashboard.
+- Tables Adaptation.
+31.3 Desktop
+اختبار رسمي: 1440px، والملف يطلب دعم الشاشات المكتبية ابتداءً من 1280px.
+- Full Navigation.
+- Multi-Column Layouts.
+- Full Dashboard Sidebar.
+- Data Tables.
+- Product Grids.
+- Large Content Areas.
+31.4 Responsive Testing
+يجب اختبار كل صفحة ونموذج وجدول وليس الصفحة الرئيسية فقط.
+32. API Integration – ربط الـFrontend بالـBackend
+الـFrontend يجب أن يكون مرتبطاً ببيانات النظام الفعلية.
+32.1 Public APIs
+يجب أن تكون الواجهة جاهزة للتعامل مع:
+Module	Frontend Operations
+Products	List, Search, Filter, Details
+Categories	List and Filter
+Product Options	Load Options
+Pricing	Calculate Estimate
+Orders	Submit Catalogue Order
+Custom RFQs	Submit Custom Request
+Files	Upload and Remove
+Tracking	Verify and Retrieve Request
+Quotations	Retrieve, Accept, Request Revision
+Contact	Submit Inquiry
+Social Impact	Submit Educational Inquiry
+Partnerships	Submit Partnership Inquiry
+CMS	Retrieve Bilingual Content
+FAQ	List and Search
+Case Studies	List and Details
+32.2 Admin APIs
+Module	Frontend Operations
+Authentication	Login, Logout, Session
+Dashboard	KPIs and Statistics
+Products	CRUD, Hide, Publish
+Pricing	Configure Rules
+Orders	List, Details, Status, Notes
+Custom RFQs	List, Details, Status, Notes
+Quotations	Create, Edit, Send, Upload
+Clients	List, Details
+CMS	Edit and Publish
+Social Impact	Manage Content and Inquiries
+Case Studies	CRUD and Publish
+Users	Manage Users and Roles
+Reports	Export CSV/XLSX
+Audit Logs	List and Filter
+Settings	Read and Update Authorized Settings
+32.3 API Response Handling
+يجب أن تدعم الواجهة:
+- Successful Response.
+- Validation Error.
+- Unauthorized Response.
+- Forbidden Response.
+- Not Found.
+- Server Error.
+- Network Error.
+32.4 State Management
+يجب فصل:
+- Server State.
+- Form State.
+- Authentication State.
+- UI State.
+- Language State.
+- Filters and Search State.
+ويجب عدم الاعتماد على بيانات Mock ثابتة بدلاً من الـAPI في النسخة النهائية.
+33. Security Requirements على مستوى الواجهة
+الـBackend مسؤول عن تطبيق الحماية الفعلية، لكن الـFrontend يجب أن يلتزم بالتالي:
+1. عدم تخزين كلمات المرور في Local Storage.
+2. التعامل مع جلسات الدخول باستخدام الآلية الآمنة المعتمدة.
+3. عدم إظهار صفحات الإدارة قبل التحقق من المصادقة.
+4. عدم إظهار أزرار لا يملك المستخدم صلاحية استخدامها.
+5. عدم كشف بيانات الطلبات قبل التحقق من Reference ID مع Email أو Phone.
+6. التحقق من الملفات قبل رفعها.
+7. عدم السماح بإدخال HTML غير موثوق وعرضه مباشرة.
+8. عدم وضع أسرار API أو مفاتيح الخدمات في كود المتصفح.
+9. عدم اعتبار إخفاء عناصر الواجهة بديلاً عن حماية الـBackend.
+10. عدم عرض بيانات العملاء أو الملاحظات الداخلية في صفحات التتبع العامة.
+33.1 File Security UI
+يجب عرض:
+- Allowed File Types.
+- Maximum File Size.
+- Maximum Number of Files.
+- Invalid File Warning.
+- Upload Failed State.
+- Secure Download Actions للإدارة.
+34. SEO – Search Engine Optimization
+كل صفحة عامة يجب أن تدعم:
+- Dynamic Page Title.
+- Meta Description.
+- Semantic HTML5.
+- Single H1 لكل صفحة.
+- Proper Heading Hierarchy.
+- Human-readable URLs.
+- Arabic / English Metadata.
+- Language Tags.
+- hreflang.
+- XML Sitemap.
+- robots.txt.
+مسارات الإدارة /admin يجب استبعادها من فهرسة محركات البحث.
+
+صفحات المنتجات ودراسات الحالة يجب أن يكون لها بيانات وصفية خاصة بها.
+35. Accessibility – إمكانية الوصول
+المعيار المطلوب في الملف: WCAG 2.1 AA Baseline.
+
+المتطلبات:
+- Keyboard Navigation.
+- Visible Focus States.
+- Sufficient Color Contrast.
+- Proper Form Labels.
+- Accessible Error Messages.
+- Descriptive Image Alt Text.
+- Accessible Buttons.
+- Accessible Modals.
+- Proper Semantic HTML.
+- Screen Reader Support.
+- عدم الاعتماد على اللون وحده لتوضيح الحالة.
+- دعم التنقل باستخدام Tab وEnter وEscape حيث يلزم.
+ويجب فحص تباين الألوان، خصوصاً Cyan Accents على الخلفيات الفاتحة والداكنة.
+36. Performance & Frontend Optimization
+المطلوب:
+- Responsive Image Optimization.
+- WebP / Compressed Images.
+- Lazy Loading.
+- Efficient Rendering.
+- Pagination.
+- عدم تحميل جميع المنتجات مرة واحدة.
+- عدم تحميل جميع طلبات الإدارة مرة واحدة.
+- تقليل JavaScript غير الضروري.
+- تقسيم الكود حسب الصفحات عند الحاجة.
+- تجنب إعادة تحميل البيانات دون داعٍ.
+- استخدام Skeleton Loading.
+- المحافظة على سرعة التحميل الأولي.
+37. UI/UX Design System
+يجب بناء Design System موحد قبل تنفيذ جميع الصفحات.
+37.1 Typography
+يجب تحديد:
+- Arabic Font.
+- English Font.
+- Heading Sizes.
+- Body Sizes.
+- Caption Sizes.
+- Font Weights.
+- Line Heights.
+اختيار الخطوط يجب أن يتوافق مع الهوية البصرية المعتمدة.
+37.2 Colors
+يجب إعداد:
+- Primary.
+- Secondary.
+- Accent.
+- Background.
+- Surface.
+- Text Primary.
+- Text Secondary.
+- Border.
+- Success.
+- Warning.
+- Error.
+- Info.
+لا تعتمد ألواناً نهائية غير مستندة إلى الهوية الرسمية للشركة.
+37.3 Components Library
+يجب توفير مكونات قابلة لإعادة الاستخدام:
+
+Navigation
+- Header.
+- Footer.
+- Sidebar.
+- Breadcrumb.
+- Dropdown Menu.
+- Mobile Navigation.
+Actions
+- Primary Button.
+- Secondary Button.
+- Text Button.
+- Icon Button.
+- Danger Button.
+Forms
+- Text Input.
+- Textarea.
+- Select.
+- Radio.
+- Checkbox.
+- Date Input.
+- File Upload.
+- Search Input.
+Data Display
+- Product Card.
+- Status Badge.
+- Data Table.
+- Pagination.
+- KPI Card.
+- Timeline.
+- Price Display.
+Feedback
+- Modal.
+- Confirmation Dialog.
+- Toast.
+- Alert.
+- Tooltip.
+- Loading Skeleton.
+- Empty State.
+- Error State.
+37.4 Consistency
+يجب المحافظة على:
+- نفس Border Radius.
+- نفس Button Heights.
+- نفس Spacing Scale.
+- نفس Input Heights.
+- نفس Icon Style.
+- نفس Status Colors.
+- نفس Typography Hierarchy.
+38. Frontend Routes – القائمة النهائية للمسارات
+هذه قائمة المسارات التي يجب تغطيتها في المشروع.
+Route	Screen
+/	Home
+/about	About EduCore
+/products	Product Catalogue
+/products/:slug	Product Details
+/services	Design & Manufacturing Services
+/social-impact	Social Impact
+/projects	Projects & Case Studies
+/projects/:slug	Case Study Details
+/order	Order / Custom Request Hub
+/track-order	Order Tracking
+/contact	Contact
+/faq	FAQ
+/privacy	Privacy Policy
+/terms	Terms & Conditions
+/admin/login	Admin Login
+/admin/unauthorized	Access Denied
+/admin	Dashboard
+/admin/products	Products List
+/admin/products/new	Add Product
+/admin/products/:id	Product Details / Edit
+/admin/pricing-rules	Pricing Rules
+/admin/orders	Catalogue Orders
+/admin/orders/:id	Order Details
+/admin/custom-rfqs	Custom RFQs
+/admin/custom-rfqs/:id	RFQ Details
+/admin/quotations	Quotations
+/admin/quotations/new	Create Quotation
+/admin/quotations/:id	Quotation Details / Edit
+/admin/clients	Clients
+/admin/clients/:id	Client Details
+/admin/cms	CMS Pages
+/admin/cms/:page	CMS Editor
+/admin/social-impact	Social Impact Management
+/admin/case-studies	Case Studies
+/admin/case-studies/new	Add Case Study
+/admin/case-studies/:id	Edit Case Study
+/admin/users	Users & Roles
+/admin/reports	Reports & Exports
+/admin/activity-logs	Audit Logs
+/admin/settings	Settings
+ملاحظة: هذه المسارات تفصيل تنفيذي مقترح لتنظيم المتطلبات، وليست جميعها مسارات حرفية مفروضة في الملف. ويمكن إضافة مسارات فرعية عند الحاجة دون حذف الوظائف المطلوبة.
+39. Frontend Acceptance Checklist
+هذه قائمة الفحص التي يجب استخدامها قبل اعتبار الـFrontend مكتملاً.
+Frontend Completion
+0%
+
+0 من 76 متطلب تم فحصه
+
+1. Public Website
+
+0 / 14 مكتمل
+[ ] Home Page مكتملة بجميع الأقسام المطلوبة
+[ ] About Page مكتملة
+[ ] Products Catalogue مكتمل
+[ ] Product Details مكتملة
+[ ] Design & Manufacturing Services مستقلة
+[ ] Social Impact Page مكتملة
+[ ] Projects Page مكتملة
+[ ] Al-Balqa Pilot Case Study موجودة
+[ ] Order Hub يدعم المسارات الثلاثة
+[ ] Order Tracking يعمل
+[ ] Contact Page تعمل
+[ ] FAQ يعمل
+[ ] Privacy Policy موجودة
+[ ] Terms & Conditions موجودة
+
+2. Products & Pricing
+
+0 / 11 مكتمل
+[ ] التصنيفات الأربعة فقط مستخدمة
+[ ] البحث يدعم العربية والإنجليزية
+[ ] Availability Filters تعمل
+[ ] Pricing Filters تعمل
+[ ] Product Gallery تعمل
+[ ] Conceptual Image Disclaimer ظاهر
+[ ] Dynamic Product Options تعمل
+[ ] Fixed Pricing يعمل
+[ ] Estimated Pricing يعمل مع التحذير
+[ ] RFQ Pricing يعمل
+[ ] Lead Time Disclaimer ظاهر
+
+3. Orders & Requests
+
+0 / 13 مكتمل
+[ ] Catalogue Order يعمل
+[ ] Custom Service RFQ يعمل
+[ ] Educational Inquiry يعمل
+[ ] Partnership Inquiry يعمل
+[ ] File Upload يعمل
+[ ] التحقق من الصيغ والأحجام يعمل
+[ ] Review Screen موجودة
+[ ] Privacy Consent إلزامي
+[ ] Reference ID يعرض بعد الحفظ الناجح فقط
+[ ] Confirmation Screen موجودة
+[ ] Tracking يتحقق من المرجع ووسيلة الاتصال
+[ ] Quotation Acceptance يعمل
+[ ] Revision Request يعمل
+
+4. Admin Dashboard
+
+0 / 21 مكتمل
+[ ] Admin Login يعمل
+[ ] RBAC مطبق
+[ ] Dashboard KPIs تعمل
+[ ] Product CRUD يعمل
+[ ] Hide / Publish يعمل
+[ ] Pricing Rules تعمل
+[ ] Catalogue Orders تعمل
+[ ] Custom RFQs تعمل
+[ ] Order Status Management يعمل
+[ ] Internal Notes تعمل
+[ ] Staff Assignment يعمل
+[ ] Quotation Management يعمل
+[ ] Clients Management تعمل
+[ ] CMS AR/EN يعمل
+[ ] Social Impact Management يعمل
+[ ] Case Studies Management يعمل
+[ ] Users & Roles تعمل
+[ ] CSV Export يعمل
+[ ] XLSX Export يعمل
+[ ] Audit Logs تعمل
+[ ] Settings قابلة للإدارة
+
+5. Engineering & Quality
+
+0 / 17 مكتمل
+[ ] Arabic RTL مكتمل
+[ ] English LTR مكتمل
+[ ] Language Switch يحافظ على الصفحة
+[ ] Mobile Responsive مكتمل
+[ ] Tablet Responsive مكتمل
+[ ] Desktop Responsive مكتمل
+[ ] Loading States موجودة
+[ ] Empty States موجودة
+[ ] Error States موجودة
+[ ] Form Validation تعمل
+[ ] Accessibility متوافقة مع المتطلبات
+[ ] SEO Metadata موجودة
+[ ] XML Sitemap موجود
+[ ] robots.txt يستبعد Admin
+[ ] Image Optimization مطبق
+[ ] API Integration حقيقي
+[ ] لا توجد بيانات Mock غير معلنة في النسخة النهائية
+
+Reset Checklist Copy Checklist
+
+40. شروط اعتبار الـFrontend جاهزاً للتسليم
+لا تعتبر الواجهة مكتملة بمجرد أن جميع الصفحات تظهر بشكل صحيح.
+
+يجب تحقيق الشروط التالية:
+1. جميع الصفحات المطلوبة موجودة.
+2. جميع الأزرار تنفذ وظائفها.
+3. جميع النماذج مرتبطة بالـBackend.
+4. جميع عمليات الطلب تحفظ في قاعدة البيانات.
+5. جميع الطلبات تحصل على Reference ID حقيقي.
+6. نظام التسعير يعمل بالأنواع الثلاثة.
+7. ملفات العملاء يمكن رفعها والتحقق منها.
+8. صفحة التتبع تحمي معلومات الطلبات.
+9. لوحة الإدارة تستطيع إدارة الموقع فعلياً.
+10. الصلاحيات مطبقة.
+11. المحتوى قابل للإدارة بالعربية والإنجليزية.
+12. لا توجد صفحات أساسية غير مكتملة على Mobile.
+13. لا توجد أخطاء تمنع استخدام النظام.
+14. لا يتم اختراع أسعار أو مخزون أو شهادات أو نتائج.
+15. جميع الاختبارات المطلوبة ناجحة.

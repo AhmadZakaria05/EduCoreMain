@@ -1,0 +1,8 @@
+package com.devtiro.blog.enums;
+
+public enum CategoryCode {
+    HOME_AND_LIFESTYLE,
+    GIFTS_AND_CORPORATE_PRODUCTS,
+    EDUCATIONAL_AND_INTERACTIVE_TOOLS,
+    FUNCTIONAL_AND_ENGINEERING_COMPONENTS
+}
