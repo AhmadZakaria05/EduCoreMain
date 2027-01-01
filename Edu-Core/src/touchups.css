@@ -24,6 +24,8 @@ body,.site-header{background:var(--surface);color:var(--brand-text)}
 .button-blue{background:var(--brand-cyan-bright);color:var(--brand-navy)}
 .button-dark,.manifesto,.measurement,.custom-catalogue-banner,.admin-sidebar{background:var(--brand-navy)}
 .button-outline{border-color:#aab8c7;color:var(--brand-navy)}
+.header-login{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--brand-line);padding:10px 13px;color:var(--brand-navy);font-size:12px;font-weight:600;white-space:nowrap;transition:background .2s,border-color .2s}
+.header-login:hover{background:var(--surface-soft);border-color:#aab8c7}
 .nav-links a:hover,.nav-links a.active,.text-link:hover,.live-product-card h3 a:hover,.product-breadcrumb a:hover{color:#087b91}
 .site-header,.footer,.admin-top,.kpi-card,.admin-panel,.value-grid article,.service-grid article,.login-card,.review-card{border-color:var(--brand-line)}
 .footer{background:var(--surface-soft)}

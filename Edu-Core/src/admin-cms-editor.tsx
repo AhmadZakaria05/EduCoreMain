@@ -35,11 +35,12 @@ export function AdminCmsEditor({ pageKey }: { pageKey: string }) {
   async function save() {
     if (authToken.isDemo()) { setNotice('Preview only: content was not saved.'); return }
     setBusy(true); setError(''); setNotice('')
+    const saved: string[] = []
     try {
-      for (const locale of ['en', 'ar'] as const) await api.admin.saveCmsPage({ pageKey, locale, ...values[locale] })
+      for (const locale of ['en', 'ar'] as const) { await api.admin.saveCmsPage({ pageKey, locale, ...values[locale] }); saved.push(locale) }
       setNotice('Both language versions were saved.')
       navigate('/admin/cms')
-    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not save CMS content.') }
+    } catch (cause) { setError(`${cause instanceof Error ? cause.message : 'Could not save CMS content.'}${saved.length ? ` Saved ${saved.join(', ')} only; review the other language and retry.` : ''}`) }
     finally { setBusy(false) }
   }
 

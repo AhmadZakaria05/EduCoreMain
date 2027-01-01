@@ -40,7 +40,7 @@ export function AdminQuotationEditor({ requestId, quotationId }: { requestId?: n
     if (!requestId && !quotationId) { setError(msg('A request is required to create a quotation.', 'يلزم تحديد طلب لإنشاء عرض سعر.')); setBusy(false); return }
     if (items.some(item => !item.descriptionEn.trim() || !item.descriptionAr.trim() || !Number.isFinite(item.quantity) || item.quantity < 1 || !Number.isFinite(item.unitPrice) || item.unitPrice < 0) || !Number.isFinite(Number(designFee)) || Number(designFee) < 0) { setError(msg('Each line needs descriptions in both languages, a positive quantity, and a valid price. Design fee cannot be negative.', 'يحتاج كل بند إلى وصف باللغتين وكمية موجبة وسعر صحيح. لا يجوز أن تكون رسوم التصميم سالبة.')); setBusy(false); return }
     if (!/^[A-Z]{3}$/.test(currency.toUpperCase())) { setError(msg('Enter a 3-letter currency code.', 'أدخل رمز عملة من ثلاثة أحرف.')); setBusy(false); return }
-    const payload = { quotationNumber: number, status, validUntil, currency: currency.toUpperCase(), termsEn, termsAr, designFee: Number(designFee || 0), items }
+    const payload = { ...(quotationId ? {} : { quotationNumber: number }), status, validUntil, currency: currency.toUpperCase(), termsEn, termsAr, designFee: Number(designFee || 0), items }
     if (authToken.isDemo()) { setNotice(msg('Preview only: no quotation was saved or sent.', 'معاينة فقط: لم يُحفظ عرض السعر أو يُرسل.')); setBusy(false); return }
     try {
       if (quotationId) await api.admin.updateQuotation(quotationId, payload)

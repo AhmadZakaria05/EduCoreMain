@@ -62,7 +62,8 @@ export function AdminReports() {
     const q = customer.toLowerCase().trim()
     if (q && !`${row.contactName || ''} ${row.contactEmail || ''} ${row.organization || ''}`.toLowerCase().includes(q)) return false
     const c = category.toLowerCase().trim()
-    if (c && !`${row.category || ''} ${row.categoryName || ''} ${row.categoryId || ''} ${row.productCategory || ''}`.toLowerCase().includes(c)) return false
+    const product = row.product || {}
+    if (c && !`${row.category || ''} ${row.categoryName || ''} ${row.categoryId || ''} ${row.productCategory || ''} ${product.categoryName || ''} ${product.category?.nameEn || ''} ${product.category?.nameAr || ''} ${product.categoryId || ''}`.toLowerCase().includes(c)) return false
     const created = String(row.createdAt || '').slice(0, 10)
     if (from && (!created || created < from)) return false
     if (to && (!created || created > to)) return false
@@ -71,7 +72,7 @@ export function AdminReports() {
 
   function exportCsv() {
     if (!filtered.length) { setNotice(msg('There are no rows to export.', 'لا توجد سجلات لتصديرها.')); return }
-    const columns = ['referenceNumber', 'requestReference', 'quotationNumber', 'requestType', 'status', 'contactName', 'contactEmail', 'contactPhone', 'organization', 'city', 'country', 'createdAt', 'updatedAt']
+    const columns = ['referenceNumber', 'requestReference', 'quotationNumber', 'requestType', 'status', 'contactName', 'contactEmail', 'contactPhone', 'organization', 'city', 'country', 'totalAmount', 'currency', 'validUntil', 'createdAt', 'updatedAt']
     const escape = (value: unknown) => `"${String(value ?? '').replaceAll('"', '""').replaceAll('\r', ' ').replaceAll('\n', ' ')}"`
     const csv = [columns.join(','), ...filtered.map(row => columns.map(key => escape(row[key])).join(','))].join('\r\n')
     const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' })

@@ -19,6 +19,7 @@ export function AdminDataSection({ path, title }: { path: string; title: string 
   const [keyword, setKeyword] = useState('')
   const [submittedKeyword, setSubmittedKeyword] = useState('')
   const [status, setStatus] = useState('')
+  const [auditAdminId, setAuditAdminId] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [selected, setSelected] = useState<any | null>(null)
@@ -28,30 +29,33 @@ export function AdminDataSection({ path, title }: { path: string; title: string 
   const [internalNote, setInternalNote] = useState('')
   const [clientFacingNote, setClientFacingNote] = useState('')
   const [requestDescription, setRequestDescription] = useState('')
+  const [technicalBrief, setTechnicalBrief] = useState('')
+  const [selectedOptionsJson, setSelectedOptionsJson] = useState('')
   const [requestQuantity, setRequestQuantity] = useState('')
   const [targetDeadline, setTargetDeadline] = useState('')
   const [assignedAdminId, setAssignedAdminId] = useState('')
   const [notice, setNotice] = useState('')
+  const [attachmentBusy, setAttachmentBusy] = useState(false)
 
   const load = useCallback(async () => {
     setLoading(true); setError(''); setNotice('')
     if (authToken.isDemo()) { setRows([]); setPageCount(1); setLoading(false); return }
     try {
-      const result: any = await loadSection(path, { page, status, keyword: submittedKeyword })
+      const result: any = await loadSection(path, { page, status, keyword: submittedKeyword, adminId: auditAdminId })
       const content = Array.isArray(result) ? result : result?.content || []
       setRows(content)
       setPageCount(Math.max(1, Number(result?.totalPages || 1)))
     } catch (cause) {
       setRows([]); setError(cause instanceof Error ? cause.message : 'Could not load this section.')
     } finally { setLoading(false) }
-  }, [path, page, status, submittedKeyword])
+  }, [path, page, status, submittedKeyword, auditAdminId])
 
   useEffect(() => { void load() }, [load])
 
   const tableRows = useMemo(() => {
-    const localSearch = path.includes('faqs') || path.includes('case-studies') || path.includes('settings') || path.includes('cms')
+    const localSearch = path.includes('faqs') || path.includes('case-studies') || path.includes('settings') || path.includes('cms') || path.includes('categories') || path.includes('products') || path.includes('users')
     const filtered = localSearch && submittedKeyword ? rows.filter(row => JSON.stringify(row).toLowerCase().includes(submittedKeyword.toLowerCase())) : rows
-    return filtered.map(row => ({ row, columns: Object.entries(row || {}).filter(([key, value]) => !OMIT.has(key) && typeof value !== 'object').slice(0, 6) }))
+    return filtered.map(row => { const entries = Object.entries(row || {}).filter(([key, value]) => !OMIT.has(key) && typeof value !== 'object'); if (path.includes('activity-logs')) entries.sort(([a], [b]) => Number(b === 'createdAt') - Number(a === 'createdAt')); return { row, columns: entries.slice(0, 6) } })
   }, [rows, submittedKeyword, path])
   const isRequests = path.includes('requests') || path.includes('orders') || path.includes('custom-rfqs')
   const createTo = path === '/admin/products' ? '/admin/products/new' : path === '/admin/categories' ? '/admin/categories/new' : path === '/admin/faqs' ? '/admin/faqs/new' : path === '/admin/case-studies' ? '/admin/case-studies/new' : path === '/admin/users' ? '/admin/users/new' : path === '/admin/clients' ? '/admin/clients/new' : null
@@ -63,7 +67,7 @@ export function AdminDataSection({ path, title }: { path: string; title: string 
     try {
       const full = isRequests && row.id ? await api.admin.request(row.id) : path.includes('clients') && row.id ? await api.admin.client(row.id) : path.includes('users') && row.id ? await api.admin.user(row.id) : row
       setSelected(full)
-      if (isRequests) { setInternalNote(full.internalNote || ''); setClientFacingNote(full.clientFacingNote || ''); setRequestDescription(full.description || ''); setRequestQuantity(full.quantity ? String(full.quantity) : ''); setTargetDeadline(String(full.targetDeadline || '').slice(0, 10)); setAssignedAdminId(full.assignedAdminId ? String(full.assignedAdminId) : '') }
+      if (isRequests) { setInternalNote(full.internalNote || ''); setClientFacingNote(full.clientFacingNote || ''); setRequestDescription(full.description || ''); setTechnicalBrief(full.technicalBrief || ''); setSelectedOptionsJson(full.selectedOptionsJson || ''); setRequestQuantity(full.quantity ? String(full.quantity) : ''); setTargetDeadline(String(full.targetDeadline || '').slice(0, 10)); setAssignedAdminId(full.assignedAdminId ? String(full.assignedAdminId) : '') }
     } catch (cause) { setNotice(cause instanceof Error ? cause.message : 'Full record details are unavailable.') }
     finally { setDetailLoading(false) }
   }
@@ -82,10 +86,26 @@ export function AdminDataSection({ path, title }: { path: string; title: string 
     if (!selected?.id) return
     setSaving(true); setNotice('')
     try {
-      const updated = await api.admin.updateRequest(selected.id, { internalNote, clientFacingNote, description: requestDescription, quantity: requestQuantity ? Number(requestQuantity) : undefined, targetDeadline: targetDeadline || undefined, assignedAdminId: assignedAdminId ? Number(assignedAdminId) : null })
+      const updated = await api.admin.updateRequest(selected.id, { internalNote, clientFacingNote, description: requestDescription, technicalBrief, selectedOptionsJson, quantity: requestQuantity ? Number(requestQuantity) : undefined, targetDeadline: targetDeadline || undefined, assignedAdminId: assignedAdminId ? Number(assignedAdminId) : null })
       setSelected(updated); setNotice(msg('Request details saved.', 'تم حفظ تفاصيل الطلب.'))
     } catch (cause) { setNotice(cause instanceof Error ? cause.message : msg('Could not save request details.', 'تعذر حفظ تفاصيل الطلب.')) }
     finally { setSaving(false) }
+  }
+
+  async function uploadAttachment(file?: File) {
+    if (!file || !selected?.id) return
+    if (file.size > 10 * 1024 * 1024) { setNotice(msg('Attachment must be 10 MB or smaller.', 'يجب ألا يتجاوز حجم المرفق 10 ميغابايت.')); return }
+    setAttachmentBusy(true); setNotice('')
+    try { await api.createAttachment(selected.id, file); const attachments = await api.admin.attachments(selected.id); setSelected((current: any) => current ? { ...current, attachments } : current); setNotice(msg('Attachment uploaded.', 'تم رفع المرفق.')) }
+    catch (cause) { setNotice(cause instanceof Error ? cause.message : msg('Could not upload attachment.', 'تعذر رفع المرفق.')) }
+    finally { setAttachmentBusy(false) }
+  }
+  async function removeAttachment(file: any) {
+    if (!window.confirm(msg(`Delete ${file.originalFileName || 'this attachment'}?`, `حذف ${file.originalFileName || 'هذا المرفق'}؟`))) return
+    setAttachmentBusy(true)
+    try { await api.admin.deleteAttachment(file.id); const attachments = await api.admin.attachments(selected.id); setSelected((current: any) => current ? { ...current, attachments } : current) }
+    catch (cause) { setNotice(cause instanceof Error ? cause.message : msg('Could not delete attachment.', 'تعذر حذف المرفق.')) }
+    finally { setAttachmentBusy(false) }
   }
 
   async function hideRecord(row: any) {
@@ -114,17 +134,55 @@ export function AdminDataSection({ path, title }: { path: string; title: string 
     {authToken.isDemo() && <div className="demo-banner">{msg('Interface preview · API is not connected · no customer or admin records are stored', 'معاينة الواجهة · الـ API غير متصل · لا تُحفظ بيانات العملاء أو الإدارة')}</div>}
     {notice && <div className="admin-notice" role="status">{notice}<button onClick={() => setNotice('')} aria-label="Dismiss"><X size={15}/></button></div>}
     <section className="admin-panel admin-data-panel">
-      <div className="admin-tools"><form className="admin-search" onSubmit={submitSearch}><Search size={16}/><input aria-label={`${msg('Search', 'ابحث')} ${localizedTitle}`} value={keyword} onChange={e => setKeyword(e.target.value)} placeholder={`${msg('Search', 'ابحث')} ${localizedTitle.toLowerCase()}…`}/><button type="submit">{msg('Search', 'بحث')}</button></form>{isRequests && <label className="admin-filter">{msg('Status', 'الحالة')}<select value={status} onChange={e => { setPage(0); setStatus(e.target.value) }}><option value="">{msg('All statuses', 'كل الحالات')}</option>{REQUEST_STATUSES.map(item => <option key={item} value={item}>{item.replaceAll('_', ' ')}</option>)}</select></label>}<button className="admin-refresh" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/>{loading ? msg('Loading', 'جارٍ التحميل') : msg('Refresh', 'تحديث')}</button></div>
+      <div className="admin-tools"><form className="admin-search" onSubmit={submitSearch}><Search size={16}/><input aria-label={`${msg('Search', 'ابحث')} ${localizedTitle}`} value={keyword} onChange={e => setKeyword(e.target.value)} placeholder={`${msg('Search', 'ابحث')} ${localizedTitle.toLowerCase()}…`}/><button type="submit">{msg('Search', 'بحث')}</button></form>{isRequests && <label className="admin-filter">{msg('Status', 'الحالة')}<select value={status} onChange={e => { setPage(0); setStatus(e.target.value) }}><option value="">{msg('All statuses', 'كل الحالات')}</option>{REQUEST_STATUSES.map(item => <option key={item} value={item}>{item.replaceAll('_', ' ')}</option>)}</select></label>}{path.includes('activity-logs')&&<label className="admin-filter">{msg('Admin ID', 'رقم المسؤول')}<input type="number" min="1" value={auditAdminId} onChange={e=>setAuditAdminId(e.target.value)} placeholder={msg('All admins','كل المسؤولين')}/></label>}<button className="admin-refresh" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/>{loading ? msg('Loading', 'جارٍ التحميل') : msg('Refresh', 'تحديث')}</button></div>
       {error && <div className="inline-error" role="alert"><ShieldAlert size={16}/>{error}<button className="button button-outline" onClick={() => void load()}>{msg('Try again', 'أعد المحاولة')}</button></div>}
       {loading ? <div className="admin-skeleton" aria-label={`${msg('Loading', 'جارٍ تحميل')} ${localizedTitle}`}><i/><i/><i/><i/></div> : tableRows.length ? <><div className="admin-table-wrap"><table><thead><tr>{tableRows[0]?.columns.map(([key]) => <th key={key}>{key.replace(/[A-Z]/g, ' $&').replace(/^./, c => c.toUpperCase())}</th>)}<th>{msg('Actions', 'الإجراءات')}</th></tr></thead><tbody>{tableRows.map(({ row, columns }, index) => <tr key={row.id ?? index}>{columns.map(([key, value]) => <td key={key}>{key === 'status' ? <span className="status-pill">{String(value).replaceAll('_', ' ')}</span> : String(value ?? '—')}</td>)}<td><div className="admin-row-actions"><button className="row-action" onClick={() => void openDetails(row)}><Eye size={14}/>{msg('Details', 'التفاصيل')}</button>{path.includes('products') && row.id && <Link className="row-action" to={`/admin/products/${row.id}/edit`}>{msg('Edit', 'تعديل')}</Link>}{path.includes('quotations') && row.id && <Link className="row-action" to={`/admin/quotations/${row.id}/edit`}>{msg('Edit', 'تعديل')}</Link>}{path.includes('clients') && row.id && <Link className="row-action" to={`/admin/clients/${row.id}/edit`}>{msg('Edit', 'تعديل')}</Link>}{path.includes('cms') && row.pageKey && <Link className="row-action" to={`/admin/cms/${encodeURIComponent(row.pageKey)}/edit`}>{msg('Edit content', 'تحرير المحتوى')}</Link>}{(path.includes('categories') || path.includes('faqs') || path.includes('case-studies') || path.includes('users')) && row.id && <Link className="row-action" to={`${path}/${row.id}/edit`} state={row}>{msg('Edit', 'تعديل')}</Link>}{(path.includes('products') || path.includes('categories') || path.includes('faqs') || path.includes('case-studies') || path.includes('users')) && <button className="row-action row-danger" disabled={removingId===row.id} onClick={() => void hideRecord(row)}>{removingId===row.id?msg('Working…','جارٍ التنفيذ…'):path.includes('users')?(row.active===false?msg('Enable','تفعيل'):msg('Disable','تعطيل')):path.includes('faqs')?msg('Delete','حذف'):msg('Hide','إخفاء')}</button>}</div></td></tr>)}</tbody></table></div><div className="admin-pagination"><span>{msg(`${tableRows.length} shown · Page ${page + 1} of ${pageCount}`, `معروض ${tableRows.length} · الصفحة ${page + 1} من ${pageCount}`)}</span><div><button disabled={page <= 0 || loading} onClick={() => setPage(value => Math.max(0, value - 1))}><ArrowLeft size={14}/>{msg('Previous', 'السابق')}</button><button disabled={page + 1 >= pageCount || loading} onClick={() => setPage(value => value + 1)}>{msg('Next', 'التالي')}<ArrowRight size={14}/></button></div></div></> : <div className="admin-empty"><ClipboardList/><b>{error ? msg('Records could not be loaded', 'تعذر تحميل السجلات') : submittedKeyword ? msg('No matching records', 'لا توجد سجلات مطابقة') : emptyTitle(path, ar)}</b><span>{authToken.isDemo() ? msg('This interface preview contains no stored records.', 'لا تحتوي معاينة الواجهة على سجلات محفوظة.') : submittedKeyword ? msg('Try another search term or clear your filters.', 'جرّب عبارة أخرى أو امسح عوامل التصفية.') : msg('Records will appear here when they are available from the connected API.', 'ستظهر السجلات هنا عند توفرها من الـ API.')}</span>{submittedKeyword && <button onClick={() => { setKeyword(''); setSubmittedKeyword('') }}>{msg('Clear search', 'مسح البحث')}</button>}</div>}
     </section>
-      {selected && <div className="admin-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelected(null) }}><section className="admin-detail-modal" role="dialog" aria-modal="true" aria-labelledby="admin-detail-title"><header><div><div className="eyebrow">RECORD DETAILS</div><h2 id="admin-detail-title">{selected.referenceNumber || selected.titleEn || selected.name || `${title} record`}</h2></div><button onClick={() => setSelected(null)} aria-label="Close details"><X/></button></header>{detailLoading ? <div className="admin-skeleton"><i/><i/><i/></div> : <><div className="admin-detail-grid">{Object.entries(selected).filter(([key, value]) => !OMIT.has(key) && value !== null && typeof value !== 'object').map(([key, value]) => <div key={key}><small>{key.replace(/[A-Z]/g, ' $&')}</small><span>{String(value)}</span></div>)}</div>{selected.description && <div className="admin-detail-block"><b>{msg('Description', 'الوصف')}</b><p>{selected.description}</p></div>}{isRequests && <><label className="admin-status-editor">{msg('Update request status', 'تحديث حالة الطلب')}<select value={selected.status || 'NEW'} disabled={saving} onChange={event => void updateStatus(event.target.value)}>{REQUEST_STATUSES.map(item => <option key={item} value={item}>{item.replaceAll('_', ' ')}</option>)}</select></label><div className="request-admin-fields"><label>{msg('Quantity', 'الكمية')}<input type="number" min="1" value={requestQuantity} onChange={event => setRequestQuantity(event.target.value)}/></label><label>{msg('Target deadline', 'التاريخ المستهدف')}<input type="date" value={targetDeadline} onChange={event => setTargetDeadline(event.target.value)}/></label><label>{msg('Assigned staff ID', 'رقم الموظف المسؤول')}<input type="number" min="1" value={assignedAdminId} onChange={event => setAssignedAdminId(event.target.value)} placeholder={msg('Optional API user ID', 'رقم مستخدم API اختياري')}/></label><label className="form-wide">{msg('Request description', 'وصف الطلب')}<textarea rows={3} value={requestDescription} onChange={event => setRequestDescription(event.target.value)}/></label><label className="form-wide">{msg('Internal note', 'ملاحظة داخلية')}<textarea rows={2} value={internalNote} onChange={event => setInternalNote(event.target.value)}/></label><label className="form-wide">{msg('Client-facing note', 'ملاحظة تظهر للعميل')}<textarea rows={2} value={clientFacingNote} onChange={event => setClientFacingNote(event.target.value)}/></label><button className="button button-outline" disabled={saving} onClick={() => void saveRequestDetails()}>{msg('Save request details', 'حفظ تفاصيل الطلب')}</button></div>{Array.isArray(selected.statusHistory) && selected.statusHistory.length > 0 && <div className="request-history"><b>{msg('Status history', 'سجل الحالات')}</b>{selected.statusHistory.map((entry: any, index: number) => <div key={entry.id || index}><span>{String(entry.status || '').replaceAll('_', ' ')}</span><small>{entry.createdAt ? new Date(entry.createdAt).toLocaleString(ar ? 'ar-JO' : 'en-US') : ''}</small>{entry.clientFacingNote && <p>{entry.clientFacingNote}</p>}</div>)}</div>}{Array.isArray(selected.attachments) && selected.attachments.length > 0 && <div className="request-history"><b>{msg('Attachments', 'المرفقات')}</b>{selected.attachments.map((file: any) => <div key={file.id}><span>{file.originalFileName}</span><small>{file.mimeType} · {Math.ceil(Number(file.fileSize || 0) / 1024)} KB</small></div>)}<small>{msg('The documented API provides no download route for attachments yet.', 'لا يتضمن الـ API الموثق مسار تنزيل للمرفقات حتى الآن.')}</small></div>}</>}{isRequests && <Link className="button button-blue quotation-create-link" to={`/admin/requests/${selected.id}/quotation/new`}>{msg('Create quotation', 'إنشاء عرض سعر')}<ArrowRight size={15}/></Link>}</>}
-      <footer><button className="button button-outline" onClick={() => setSelected(null)}>{msg('Close', 'إغلاق')}</button></footer></section></div>}
+      {selected && <div className="admin-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelected(null) }}>
+        <section className="admin-detail-modal" role="dialog" aria-modal="true" aria-labelledby="admin-detail-title">
+          <header><div><div className="eyebrow">RECORD DETAILS</div><h2 id="admin-detail-title">{selected.referenceNumber || selected.titleEn || selected.name || `${title} record`}</h2></div><button onClick={() => setSelected(null)} aria-label="Close details"><X/></button></header>
+          {detailLoading ? <div className="admin-skeleton"><i/><i/><i/></div> : <>
+            <div className="admin-detail-grid">{Object.entries(selected).filter(([key, value]) => !OMIT.has(key) && value !== null && typeof value !== 'object').map(([key, value]) => <div key={key}><small>{key.replace(/[A-Z]/g, ' $&')}</small><span>{String(value)}</span></div>)}</div>
+            {selected.description && <div className="admin-detail-block"><b>{msg('Description', 'الوصف')}</b><p>{selected.description}</p></div>}
+            {isRequests && <>
+              <label className="admin-status-editor">{msg('Update request status', 'تحديث حالة الطلب')}<select value={selected.status || 'NEW'} disabled={saving} onChange={event => void updateStatus(event.target.value)}>{REQUEST_STATUSES.map(item => <option key={item} value={item}>{item.replaceAll('_', ' ')}</option>)}</select></label>
+              <div className="request-admin-fields">
+                <label>{msg('Quantity', 'الكمية')}<input type="number" min="1" value={requestQuantity} onChange={event => setRequestQuantity(event.target.value)}/></label>
+                <label>{msg('Target deadline', 'التاريخ المستهدف')}<input type="date" value={targetDeadline} onChange={event => setTargetDeadline(event.target.value)}/></label>
+                <label>{msg('Assigned staff ID', 'رقم الموظف المسؤول')}<input type="number" min="1" value={assignedAdminId} onChange={event => setAssignedAdminId(event.target.value)} placeholder={msg('Optional API user ID', 'رقم مستخدم API اختياري')}/></label>
+                <label className="form-wide">{msg('Request description', 'وصف الطلب')}<textarea rows={3} value={requestDescription} onChange={event => setRequestDescription(event.target.value)}/></label>
+                <label className="form-wide">{msg('Technical brief', 'الموجز الفني')}<textarea rows={3} value={technicalBrief} onChange={event => setTechnicalBrief(event.target.value)}/></label>
+                <label className="form-wide">{msg('Selected options (JSON)', 'الخيارات المحددة (JSON)')}<textarea rows={3} value={selectedOptionsJson} onChange={event => setSelectedOptionsJson(event.target.value)}/></label>
+                <label className="form-wide">{msg('Internal note', 'ملاحظة داخلية')}<textarea rows={2} value={internalNote} onChange={event => setInternalNote(event.target.value)}/></label>
+                <label className="form-wide">{msg('Client-facing note', 'ملاحظة تظهر للعميل')}<textarea rows={2} value={clientFacingNote} onChange={event => setClientFacingNote(event.target.value)}/></label>
+                <button className="button button-outline" disabled={saving} onClick={() => void saveRequestDetails()}>{msg('Save request details', 'حفظ تفاصيل الطلب')}</button>
+              </div>
+              <div className="request-history"><b>{msg('Attachments', 'المرفقات')}</b><label className="button button-outline">{attachmentBusy ? msg('Working…','جارٍ التنفيذ…') : msg('Upload attachment (max 10 MB)', 'رفع مرفق (10 ميغابايت كحد أقصى)')}<input type="file" hidden disabled={attachmentBusy} onChange={event => { void uploadAttachment(event.target.files?.[0]); event.currentTarget.value = '' }}/></label>
+                {Array.isArray(selected.attachments) && selected.attachments.map((file: any) => <div key={file.id}><span>{file.originalFileName}</span><small>{file.mimeType} · {Math.ceil(Number(file.fileSize || 0) / 1024)} KB</small><button className="row-action row-danger" disabled={attachmentBusy} onClick={() => void removeAttachment(file)}>{msg('Delete', 'حذف')}</button></div>)}
+                <small>{msg('The API supports upload and delete. A download endpoint is not documented.', 'يدعم الـ API الرفع والحذف، ولا يوثّق مسارًا للتنزيل.')}</small>
+              </div>
+              {Array.isArray(selected.statusHistory) && selected.statusHistory.length > 0 && <div className="request-history"><b>{msg('Status history', 'سجل الحالات')}</b>{selected.statusHistory.map((entry: any, index: number) => <div key={entry.id || index}><span>{String(entry.status || '').replaceAll('_', ' ')}</span><small>{entry.createdAt ? new Date(entry.createdAt).toLocaleString(ar ? 'ar-JO' : 'en-US') : ''}</small>{entry.clientFacingNote && <p>{entry.clientFacingNote}</p>}</div>)}</div>}
+            </>}
+            {isRequests && <Link className="button button-blue quotation-create-link" to={`/admin/requests/${selected.id}/quotation/new`}>{msg('Create quotation', 'إنشاء عرض سعر')}<ArrowRight size={15}/></Link>}
+          </>}
+          <footer><button className="button button-outline" onClick={() => setSelected(null)}>{msg('Close', 'إغلاق')}</button></footer>
+        </section>
+      </div>}
   </>
 }
 
-async function loadSection(path: string, params: { page: number; status: string; keyword: string }) {
+async function loadSection(path: string, params: { page: number; status: string; keyword: string; adminId: string }) {
   const query = { page: params.page, size: 25, status: params.status || undefined, keyword: params.keyword || undefined }
+  if (path.includes('products') || path.includes('users')) {
+    const fetchPage = path.includes('products') ? api.admin.products : api.admin.users
+    if (!params.keyword) return fetchPage({ page: params.page, size: 25 })
+    const first: any = await fetchPage({ page: 0, size: 100 })
+    const all = [...(first?.content || [])]
+    const pages = Math.min(Math.max(1, Number(first?.totalPages || 1)), 100)
+    for (let page = 1; page < pages; page++) { const result: any = await fetchPage({ page, size: 100 }); all.push(...(result?.content || [])) }
+    const filtered = all.filter(row => JSON.stringify(row).toLowerCase().includes(params.keyword.toLowerCase()))
+    return { content: filtered.slice(params.page * 25, (params.page + 1) * 25), totalPages: Math.max(1, Math.ceil(filtered.length / 25)) }
+  }
   if (path.includes('products')) return api.admin.products({ page: params.page, size: 25 })
   if (path.includes('categories')) return api.categories()
   if (path.includes('/admin/orders')) return api.admin.requests({ ...query, type: 'CATALOGUE_ORDER' })
@@ -134,14 +192,14 @@ async function loadSection(path: string, params: { page: number; status: string;
   if (path.includes('faqs')) return api.admin.faqs()
   if (path.includes('case-studies')) return api.admin.caseStudies()
   if (path.includes('settings')) return api.admin.settings()
-  if (path.includes('users')) return api.admin.users({ page: params.page, size: 25 })
-  if (path.includes('activity-logs')) return api.admin.auditLogs({ page: params.page, size: 25 })
+  if (path.includes('activity-logs')) return params.adminId ? api.admin.auditLogsForAdmin(params.adminId, { page: params.page, size: 25 }) : api.admin.auditLogs({ page: params.page, size: 25 })
   if (path.includes('cms')) return Promise.all(['home', 'about', 'services', 'impact', 'contact'].map(key => api.admin.cmsPage(key, 'en').catch(cause => { if ((cause as { status?: number })?.status === 404) return null; throw cause }))).then(rows => rows.filter(Boolean))
-  if (path.includes('quotations')) return api.admin.requests({ page: 0, size: 100 }).then(async (result: PageResult) => {
-    const requests = result?.content || []
+  if (path.includes('quotations')) {
+    const requests: any[] = []; let page = 0, totalPages = 1
+    do { const result: PageResult = await api.admin.requests({ page, size: 100 }); requests.push(...(result?.content || [])); totalPages = Math.max(1, Number(result?.totalPages || 1)); page++ } while (page < totalPages && page < 100)
     const all = await Promise.all(requests.map(request => api.admin.requestQuotations(request.id).catch(() => [])))
     return all.flat()
-  })
+  }
   if (path.includes('pricing-rules')) throw new Error('Pricing-rule CRUD is not defined in API_DOCUMENTATION.md. Product option data exists, but the backend contract for rule management is missing.')
   if (path.includes('reports')) throw new Error('Report export endpoints are not defined in API_DOCUMENTATION.md. The frontend needs that backend contract before it can export real files.')
   return []
